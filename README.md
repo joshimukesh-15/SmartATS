@@ -33,17 +33,19 @@ Repository: **[https://github.com/joshimukesh-15/SmartATS](https://github.com/jo
 ### Landing Hero & Live Demonstration
 Clean, editorial landing view with interactive candidate screening demo, instant weights re-scoring, and proof metrics.
 
-![Landing Hero](docs/screenshots/landing-hero.svg)
+![Landing Hero](docs/screenshots/landing-hero.png)
+
+![Interactive Screening Workspace](docs/screenshots/landing-workspace.png)
 
 ### Recruiter Authentication
 JWT-authenticated recruiter sign-in portal with session protection and security advisories.
 
-![Recruiter Login](docs/screenshots/login.svg)
+![Recruiter Login](docs/screenshots/login.png)
 
 ### Leaderboard & Candidate Dossier
-Master-detail recruiter workspace featuring real-time ranking table, interactive stage management, 96px animated score ring, 4-pillar breakdown bars, and background "Re-scoring" indicators.
+Master-detail recruiter workspace featuring real-time ranking table, interactive stage management, score summary, and 4-pillar breakdown bars.
 
-![Leaderboard & Candidate Dossier](docs/screenshots/leaderboard.svg)
+![Leaderboard & Candidate Dossier](docs/screenshots/leaderboard.png)
 
 ---
 
