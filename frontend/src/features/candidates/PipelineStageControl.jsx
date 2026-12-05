@@ -175,12 +175,12 @@ export default function PipelineStageControl({
               aria-label={`Advance to stage ${idx + 1}: ${s}`}
               onClick={() => handleStageClick(s)}
               disabled={isUpdating}
-              className={`relative py-2 px-1.5 sm:px-2 rounded-[8px] text-center transition-all cursor-pointer select-none disabled:opacity-50 ${
+              className={`relative py-2 px-1.5 sm:px-2 rounded-[8px] text-center transition-colors cursor-pointer select-none disabled:opacity-50 ${
                 isCurrent
-                  ? 'bg-primary text-on-primary font-semibold shadow-xs'
+                  ? 'bg-secondary-container text-on-secondary-container font-semibold'
                   : isCompleted
-                    ? 'bg-surface text-ink font-medium hover:bg-surface-alt border border-line/50'
-                    : 'text-ink-muted hover:text-ink hover:bg-surface/60'
+                    ? 'bg-surface-container-lowest text-ink font-medium hover:bg-surface-container'
+                    : 'text-ink-muted hover:text-ink hover:bg-surface-container-lowest'
               }`}
             >
               <div className="text-[13px] leading-tight flex items-center justify-center gap-1">
@@ -196,7 +196,7 @@ export default function PipelineStageControl({
 
       {/* Inline Transition Note Prompt */}
       {showPrompt && (
-        <div className="p-3.5 rounded-[10px] border border-line bg-surface space-y-2.5 animate-fadeIn shadow-xs">
+        <div className="p-3.5 rounded-[12px] bg-surface-container space-y-2.5 animate-fadeIn motion-reduce:animate-none">
           <div className="text-[13px] font-medium text-ink flex items-center gap-1.5">
             <span>Move candidate to:</span>
             <span className="font-bold text-primary flex items-center gap-1">
@@ -206,6 +206,7 @@ export default function PipelineStageControl({
           </div>
 
           <Input
+            aria-label="Transition reason or note"
             placeholder="Optional transition reason or note..."
             value={note}
             onChange={(e) => setNote(e.target.value)}

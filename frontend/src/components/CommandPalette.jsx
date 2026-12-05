@@ -64,11 +64,14 @@ export function CommandPalette({ isOpen, onOpenChange, onCreateJobOpen }) {
     <>
       {isPaletteOpen && (
         <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4">
-          <div
-            className="fixed inset-0 bg-ink/40 backdrop-blur-xs animate-fadeIn"
+          <button
+            type="button"
+            aria-label="Close command palette"
+            tabIndex={-1}
+            className="fixed inset-0 bg-ink/40 backdrop-blur-xs animate-fadeIn motion-reduce:animate-none cursor-default"
             onClick={() => setPaletteOpen(false)}
           />
-          <div className="relative w-full max-w-xl bg-surface border border-line rounded-[14px] shadow-2xl overflow-hidden text-ink z-10 animate-in fade-in zoom-in-95 duration-150">
+          <div className="relative w-full max-w-xl bg-surface-container-high border border-outline-variant/60 rounded-[28px] shadow-md overflow-hidden text-ink z-10">
             <Command className="w-full">
               <div className="flex items-center px-4 border-b border-line">
                 <Command.Input
@@ -184,11 +187,14 @@ export function CommandPalette({ isOpen, onOpenChange, onCreateJobOpen }) {
       {/* Shortcuts Cheat Sheet Modal */}
       {showShortcuts && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div
-            className="fixed inset-0 bg-ink/40 backdrop-blur-xs"
+          <button
+            type="button"
+            aria-label="Close keyboard shortcuts"
+            tabIndex={-1}
+            className="fixed inset-0 bg-ink/40 backdrop-blur-xs cursor-default"
             onClick={() => setShowShortcuts(false)}
           />
-          <div className="relative w-full max-w-md bg-surface border border-line rounded-[14px] shadow-2xl p-6 text-ink z-10 space-y-4">
+          <div className="relative w-full max-w-md bg-surface-container-high border border-outline-variant/60 rounded-[28px] shadow-md p-6 text-ink z-10 space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-line">
               <div className="flex items-center gap-2">
                 <Keyboard className="w-4 h-4 text-ink-muted" />

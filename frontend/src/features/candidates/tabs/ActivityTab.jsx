@@ -49,19 +49,20 @@ export default function ActivityTab({
   };
 
   return (
-    <div className="space-y-4 animate-fadeIn">
+    <div className="space-y-4 animate-fadeIn motion-reduce:animate-none">
       {/* 1. Add Note Form */}
-      <form onSubmit={handleSubmit} className="space-y-2 p-3.5 rounded-[12px] bg-surface-alt/40 border border-line">
-        <div className="flex items-center gap-1.5 text-[13px] font-semibold text-ink">
+      <form onSubmit={handleSubmit} className="space-y-2 p-3.5 rounded-[12px] bg-surface-container">
+        <label htmlFor="recruiter-note-input" className="flex items-center gap-1.5 text-[13px] font-semibold text-ink">
           <MessageSquare className="w-4 h-4 text-primary" strokeWidth={1.75} />
           <span>Add Recruiter Note</span>
-        </div>
+        </label>
         <textarea
+          id="recruiter-note-input"
           placeholder="Add recruiter interview feedback or screening note..."
           value={resolvedNewNoteContent}
           onChange={(e) => resolvedSetNewNoteContent(e.target.value)}
           rows={3}
-          className="w-full p-3 text-[13px] rounded-[10px] border border-line bg-surface text-ink placeholder:text-ink-subtle focus:ring-2 focus:ring-primary focus-visible:outline-2 focus-visible:outline-primary resize-y"
+          className="w-full p-3 text-[13px] rounded-[8px] border border-outline bg-surface-container-lowest text-ink placeholder:text-ink-muted focus:ring-2 focus:ring-primary focus-visible:outline-2 focus-visible:outline-primary resize-y"
         />
         <div className="flex justify-end pt-1">
           <Button
@@ -134,7 +135,7 @@ export default function ActivityTab({
         </button>
 
         {showAudit && (
-          <div className="space-y-2.5 pt-2.5 pl-3 border-l-2 border-line ml-2 animate-fadeIn">
+          <div className="space-y-2.5 pt-2.5 pl-3 border-l-2 border-outline-variant ml-2 animate-fadeIn motion-reduce:animate-none">
             {statusHistoryList.length === 0 ? (
               <p className="text-[13px] text-ink-muted italic py-1">
                 No stage transitions recorded yet.

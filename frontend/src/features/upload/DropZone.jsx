@@ -15,8 +15,7 @@ export default function DropZone({ onFilesAdded }) {
     <div
       onDragOver={(e) => e.preventDefault()}
       onDrop={handleDrop}
-      onClick={() => fileInputRef.current?.click()}
-      className="rounded-[14px] border-2 border-dashed border-line bg-surface hover:bg-surface-alt/40 p-10 text-center transition-colors cursor-pointer space-y-3 shadow-xs"
+      className="rounded-[16px] border-2 border-dashed border-outline-variant bg-surface-container-low hover:bg-surface-container transition-colors"
     >
       <input
         ref={fileInputRef}
@@ -24,19 +23,26 @@ export default function DropZone({ onFilesAdded }) {
         multiple
         accept=".pdf,.docx"
         className="hidden"
+        aria-label="Upload PDF or DOCX resumes"
         onChange={(e) => {
           if (e.target.files) onFilesAdded(e.target.files);
         }}
       />
-      <div className="w-12 h-12 rounded-[10px] bg-surface-alt border border-line flex items-center justify-center mx-auto text-ink-muted">
-        <UploadCloud className="w-5 h-5" strokeWidth={1.75} />
-      </div>
-      <div className="space-y-1">
-        <div className="text-[15px] font-medium text-ink">
-          Drag and drop candidate files here, or click to browse
+      <button
+        type="button"
+        onClick={() => fileInputRef.current?.click()}
+        className="w-full p-10 text-center cursor-pointer space-y-3 rounded-[16px] focus-visible:outline-2 focus-visible:outline-primary"
+      >
+        <div className="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center mx-auto">
+          <UploadCloud className="w-5 h-5" strokeWidth={1.75} />
         </div>
-        <p className="text-[13px] text-ink-muted">Supports PDF and DOCX files up to 15MB each.</p>
-      </div>
+        <div className="space-y-1">
+          <div className="text-[15px] font-medium text-ink">
+            Drag and drop candidate files here, or click to browse
+          </div>
+          <p className="text-[13px] text-ink-muted">Supports PDF and DOCX files up to 15MB each.</p>
+        </div>
+      </button>
     </div>
   );
 }

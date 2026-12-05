@@ -21,7 +21,7 @@ export function Tabs({ tabs = [], activeTab, onChange, className = '' }) {
   return (
     <div
       role="tablist"
-      className={`inline-flex items-center p-1 rounded-[10px] bg-surface-alt border border-line ${className}`}
+      className={`inline-flex items-center p-1 rounded-full bg-surface-container ${className}`}
     >
       {tabs.map((tab, idx) => {
         const isActive = activeTab === tab.id;
@@ -33,10 +33,10 @@ export function Tabs({ tabs = [], activeTab, onChange, className = '' }) {
             tabIndex={isActive ? 0 : -1}
             onKeyDown={(e) => handleKeyDown(e, idx)}
             onClick={() => onChange(tab.id)}
-            className={`px-3 py-1.5 rounded-[8px] text-[13px] font-medium transition-colors cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-primary ${
+            className={`px-4 py-1.5 rounded-full text-[13px] font-medium transition-colors cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-primary ${
               isActive
-                ? 'bg-surface text-ink border border-line/60 shadow-xs'
-                : 'text-ink-muted hover:text-ink'
+                ? 'bg-secondary-container text-on-secondary-container font-semibold'
+                : 'text-ink-muted hover:text-ink hover:bg-surface-container-high'
             }`}
           >
             {tab.label}

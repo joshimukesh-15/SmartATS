@@ -89,11 +89,11 @@ export default function LoginPage() {
         </div>
 
         {/* Login Form Panel */}
-        <div className="rounded-[14px] border border-line bg-surface p-6 sm:p-8 shadow-sm">
+        <div className="rounded-[24px] border border-outline-variant/60 bg-surface-container-low p-6 sm:p-8">
           {error && (
             <div
               role="alert"
-              className="mb-5 p-3 rounded-[10px] border border-danger/20 bg-danger/10 text-danger text-[13px] flex items-start gap-2.5 animate-fadeIn"
+              className="mb-5 p-3 rounded-[12px] bg-error-container text-on-error-container text-[13px] flex items-start gap-2.5 animate-fadeIn motion-reduce:animate-none"
             >
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" strokeWidth={1.75} />
               <div className="leading-snug">{error}</div>
@@ -120,7 +120,7 @@ export default function LoginPage() {
                   placeholder="recruiter@smartats.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 text-[14px] bg-surface rounded-[10px] border border-line text-ink placeholder:text-ink-subtle focus:ring-2 focus:ring-primary focus:border-transparent focus-visible:outline-2 focus-visible:outline-primary transition-all"
+                  className="w-full pl-9 pr-3 py-2.5 text-[14px] bg-surface-container-lowest rounded-[8px] border border-outline text-ink placeholder:text-ink-muted focus:ring-2 focus:ring-primary focus:border-transparent focus-visible:outline-2 focus-visible:outline-primary transition-colors"
                 />
               </div>
             </div>
@@ -146,7 +146,7 @@ export default function LoginPage() {
                   placeholder="••••••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 text-[14px] bg-surface rounded-[10px] border border-line text-ink placeholder:text-ink-subtle focus:ring-2 focus:ring-primary focus:border-transparent focus-visible:outline-2 focus-visible:outline-primary transition-all"
+                  className="w-full pl-9 pr-3 py-2.5 text-[14px] bg-surface-container-lowest rounded-[8px] border border-outline text-ink placeholder:text-ink-muted focus:ring-2 focus:ring-primary focus:border-transparent focus-visible:outline-2 focus-visible:outline-primary transition-colors"
                 />
               </div>
             </div>

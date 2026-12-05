@@ -48,11 +48,11 @@ export function Dialog({
       ref={dialogRef}
       onCancel={onClose}
       onClick={handleBackdropClick}
-      className={`fixed inset-0 m-auto bg-surface border border-line rounded-[14px] w-full ${maxWidth} p-0 text-ink shadow-[0_20px_50px_rgba(0,0,0,0.2)] backdrop:bg-ink/40 backdrop:backdrop-blur-xs ${className}`}
+      className={`fixed inset-0 m-auto bg-surface-container-high border border-outline-variant/60 rounded-[28px] w-full ${maxWidth} p-0 text-ink shadow-md backdrop:bg-ink/40 backdrop:backdrop-blur-xs ${className}`}
     >
       <div className="flex flex-col max-h-[90vh]">
         {(title || onClose) && (
-          <div className="px-6 py-4 border-b border-line flex items-center justify-between bg-surface-alt/40">
+          <div className="px-6 py-4 border-b border-outline-variant/60 flex items-center justify-between bg-surface-container">
             <div>
               {title && <h3 className="text-[17px] font-semibold text-ink">{title}</h3>}
               {description && <p className="text-[13px] text-ink-muted mt-0.5">{description}</p>}

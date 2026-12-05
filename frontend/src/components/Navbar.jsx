@@ -8,13 +8,11 @@ import {
   Users,
   Globe,
   Menu,
-  Search,
   LogOut,
 } from 'lucide-react';
 import { clearAuthToken } from '../api/client';
 import { ThemeToggle } from './ui/ThemeToggle';
 import { Drawer } from './ui/Drawer';
-import { Kbd } from './ui/Kbd';
 
 const NAV_GROUPS = [
   {
@@ -50,28 +48,24 @@ export default function Navbar({ activeTab: _activeTab, setActiveTab: _setActive
     return location.pathname.startsWith(item.path);
   };
 
-  const handleTriggerCommandPalette = () => {
-    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }));
-  };
-
   return (
     <>
       {/* Mobile Top Bar */}
-      <div className="md:hidden flex items-center justify-between px-5 py-3.5 bg-surface border-b border-line sticky top-0 z-30">
-        <NavLink to="/studio" className="flex items-center gap-2">
-          <span className="w-6 h-6 rounded-[6px] bg-primary text-primary-ink font-semibold text-[14px] flex items-center justify-center">
+      <div className="md:hidden flex items-center justify-between px-4 py-3 bg-surface-container-low border-b border-outline-variant/50 sticky top-0 z-30">
+        <NavLink to="/studio" className="flex items-center gap-2.5">
+          <span className="w-7 h-7 rounded-[8px] bg-primary text-on-primary font-semibold text-[14px] flex items-center justify-center">
             S
           </span>
           <span className="text-[17px] font-semibold text-ink tracking-tight">SmartATS</span>
-          <span className="text-[13px] text-ink-subtle">Studio</span>
+          <span className="text-[13px] text-ink-muted">Studio</span>
         </NavLink>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
           <ThemeToggle />
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
             aria-label="Open navigation menu"
-            className="p-1.5 rounded-[8px] border border-line text-ink-muted hover:text-ink hover:bg-surface-alt transition-colors"
+            className="p-2 rounded-full text-ink-muted hover:text-ink hover:bg-surface-container-high transition-colors cursor-pointer"
           >
             <Menu className="w-5 h-5" strokeWidth={1.75} />
           </button>
@@ -89,7 +83,7 @@ export default function Navbar({ activeTab: _activeTab, setActiveTab: _setActive
           <div className="space-y-6">
             {NAV_GROUPS.map((group) => (
               <div key={group.title} className="space-y-1.5">
-                <div className="px-3 text-[13px] font-semibold text-ink-subtle">
+                <div className="px-4 text-[12px] font-medium text-ink-muted">
                   {group.title}
                 </div>
                 <nav className="space-y-1">
@@ -101,16 +95,13 @@ export default function Navbar({ activeTab: _activeTab, setActiveTab: _setActive
                         key={item.path}
                         to={item.path}
                         onClick={() => setMobileOpen(false)}
-                        className={`group relative flex items-center gap-3 px-3.5 py-2.5 rounded-[8px] text-[14px] font-medium transition-colors ${
+                        className={`flex items-center gap-3 px-4 py-3 rounded-full text-[14px] transition-colors ${
                           active
-                            ? 'bg-surface-alt text-ink font-semibold'
-                            : 'text-ink-muted hover:text-ink hover:bg-surface-alt/50'
+                            ? 'bg-secondary-container text-on-secondary-container font-semibold'
+                            : 'text-ink-muted hover:text-ink hover:bg-surface-container-high font-medium'
                         }`}
                       >
-                        {active && (
-                          <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-primary" />
-                        )}
-                        <Icon className="w-4 h-4 shrink-0" strokeWidth={1.75} />
+                        <Icon className="w-4 h-4 shrink-0" strokeWidth={active ? 2 : 1.75} />
                         <span>{item.label}</span>
                       </NavLink>
                     );
@@ -120,25 +111,11 @@ export default function Navbar({ activeTab: _activeTab, setActiveTab: _setActive
             ))}
           </div>
 
-          <div className="pt-6 border-t border-line space-y-3">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                handleTriggerCommandPalette();
-              }}
-              className="w-full flex items-center justify-between px-3 py-2 rounded-[8px] border border-line bg-surface hover:bg-surface-alt text-[13px] text-ink-muted transition-colors cursor-pointer"
-            >
-              <span className="flex items-center gap-2">
-                <Search className="w-4 h-4 text-ink-subtle" strokeWidth={1.75} />
-                <span>Search</span>
-              </span>
-              <Kbd>Ctrl K</Kbd>
-            </button>
+          <div className="pt-4 border-t border-outline-variant/50 space-y-1">
             <NavLink
               to="/"
               onClick={() => setMobileOpen(false)}
-              className="flex items-center gap-3 px-3 py-2 rounded-[8px] text-[13px] text-ink-muted hover:text-ink transition-colors font-medium"
+              className="flex items-center gap-3 px-4 py-2.5 rounded-full text-[13px] text-ink-muted hover:text-ink hover:bg-surface-container-high transition-colors font-medium"
             >
               <Globe className="w-4 h-4" strokeWidth={1.75} />
               <span>Public Website</span>
@@ -149,32 +126,32 @@ export default function Navbar({ activeTab: _activeTab, setActiveTab: _setActive
                 setMobileOpen(false);
                 handleLogout();
               }}
-              className="w-full flex items-center gap-3 px-3 py-2 rounded-[8px] text-[13px] text-ink-muted hover:text-ink hover:bg-surface-alt transition-colors font-medium cursor-pointer text-left"
+              className="w-full flex items-center gap-3 px-4 py-2.5 rounded-full text-[13px] text-ink-muted hover:text-ink hover:bg-surface-container-high transition-colors font-medium cursor-pointer text-left"
             >
-              <LogOut className="w-4 h-4 text-ink-subtle" strokeWidth={1.75} />
+              <LogOut className="w-4 h-4" strokeWidth={1.75} />
               <span>Sign out</span>
             </button>
             <div className="pt-1">
-              <ThemeToggle showLabel={true} className="w-full justify-start" />
+              <ThemeToggle showLabel={true} className="w-full justify-start px-4" />
             </div>
           </div>
         </div>
       </Drawer>
 
-      {/* Desktop 232px Sidebar */}
-      <aside className="hidden md:flex flex-col justify-between w-[232px] shrink-0 min-h-screen bg-surface border-r border-line p-3.5 sticky top-0 h-screen overflow-y-auto">
+      {/* Desktop 240px M3 Navigation Drawer */}
+      <aside className="hidden md:flex flex-col justify-between w-[240px] shrink-0 min-h-screen bg-surface-container-low border-r border-outline-variant/40 p-3.5 sticky top-0 h-screen overflow-y-auto">
         <div className="space-y-6">
           {/* Logo / Brand Header */}
-          <div className="px-2 pt-1 pb-1">
+          <div className="px-3 pt-1.5 pb-1">
             <NavLink to="/studio" className="flex items-center gap-2.5">
-              <span className="w-7 h-7 rounded-[8px] bg-primary text-primary-ink font-semibold text-[15px] flex items-center justify-center select-none">
+              <span className="w-8 h-8 rounded-[10px] bg-primary text-on-primary font-semibold text-[15px] flex items-center justify-center select-none">
                 S
               </span>
               <div className="flex flex-col">
                 <span className="text-[17px] font-semibold text-ink leading-tight tracking-tight">
                   SmartATS
                 </span>
-                <span className="text-[13px] text-ink-subtle leading-tight">Recruiter Studio</span>
+                <span className="text-[12px] text-ink-muted leading-tight">Recruiter Studio</span>
               </div>
             </NavLink>
           </div>
@@ -182,11 +159,11 @@ export default function Navbar({ activeTab: _activeTab, setActiveTab: _setActive
           {/* Grouped Navigation Links */}
           <div className="space-y-5">
             {NAV_GROUPS.map((group) => (
-              <div key={group.title} className="space-y-1">
-                <div className="px-3 pb-1 text-[13px] font-semibold text-ink-subtle">
+              <div key={group.title} className="space-y-1.5">
+                <div className="px-4 pb-0.5 text-[12px] font-medium text-ink-muted">
                   {group.title}
                 </div>
-                <nav className="space-y-0.5">
+                <nav className="space-y-1">
                   {group.items.map((item) => {
                     const Icon = item.icon;
                     const active = isItemActive(item);
@@ -194,17 +171,13 @@ export default function Navbar({ activeTab: _activeTab, setActiveTab: _setActive
                       <NavLink
                         key={item.path}
                         to={item.path}
-                        className={`group relative flex items-center gap-2.5 px-3 py-2 rounded-[8px] text-[14px] transition-colors select-none ${
+                        className={`flex items-center gap-3 px-4 py-2.5 rounded-full text-[14px] transition-colors select-none ${
                           active
-                            ? 'bg-surface-alt text-ink font-semibold'
-                            : 'text-ink-muted hover:text-ink hover:bg-surface-alt/60'
+                            ? 'bg-secondary-container text-on-secondary-container font-semibold'
+                            : 'text-ink-muted hover:text-ink hover:bg-surface-container-high font-medium'
                         }`}
                       >
-                        {/* 3px Primary Marker for active item */}
-                        {active && (
-                          <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r-full bg-primary" />
-                        )}
-                        <Icon className="w-4 h-4 shrink-0" strokeWidth={1.75} />
+                        <Icon className="w-4 h-4 shrink-0" strokeWidth={active ? 2 : 1.75} />
                         <span>{item.label}</span>
                       </NavLink>
                     );
@@ -215,25 +188,11 @@ export default function Navbar({ activeTab: _activeTab, setActiveTab: _setActive
           </div>
         </div>
 
-        {/* Footer: Search <Kbd>, Public Site & Theme Toggle */}
-        <div className="pt-3 border-t border-line space-y-2">
-          {/* Command search trigger with Ctrl K */}
-          <button
-            type="button"
-            onClick={handleTriggerCommandPalette}
-            className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-[8px] border border-line bg-surface hover:bg-surface-alt text-[13px] text-ink-muted hover:text-ink transition-colors cursor-pointer select-none"
-            title="Open command palette (Ctrl+K)"
-          >
-            <span className="flex items-center gap-2">
-              <Search className="w-4 h-4 text-ink-subtle" strokeWidth={1.75} />
-              <span>Search</span>
-            </span>
-            <Kbd>Ctrl K</Kbd>
-          </button>
-
+        {/* Footer: Public Site, Sign out & Theme Toggle */}
+        <div className="pt-3 border-t border-outline-variant/40 space-y-1">
           <NavLink
             to="/"
-            className="flex items-center gap-2 px-2.5 py-1.5 rounded-[8px] text-[13px] text-ink-muted hover:text-ink hover:bg-surface-alt/60 transition-colors font-medium"
+            className="flex items-center gap-3 px-4 py-2.5 rounded-full text-[13px] text-ink-muted hover:text-ink hover:bg-surface-container-high transition-colors font-medium"
           >
             <Globe className="w-4 h-4" strokeWidth={1.75} />
             <span>Public Website</span>
@@ -242,15 +201,15 @@ export default function Navbar({ activeTab: _activeTab, setActiveTab: _setActive
           <button
             type="button"
             onClick={handleLogout}
-            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-[8px] text-[13px] text-ink-muted hover:text-ink hover:bg-surface-alt/60 transition-colors font-medium cursor-pointer text-left"
+            className="w-full flex items-center gap-3 px-4 py-2.5 rounded-full text-[13px] text-ink-muted hover:text-ink hover:bg-surface-container-high transition-colors font-medium cursor-pointer text-left"
             title="Log out from SmartATS Studio"
           >
-            <LogOut className="w-4 h-4 text-ink-subtle" strokeWidth={1.75} />
+            <LogOut className="w-4 h-4" strokeWidth={1.75} />
             <span>Sign out</span>
           </button>
 
-          <div className="pt-1 px-1">
-            <ThemeToggle showLabel={true} className="w-full justify-start" />
+          <div className="pt-0.5">
+            <ThemeToggle showLabel={true} className="w-full justify-start px-4" />
           </div>
         </div>
       </aside>

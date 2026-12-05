@@ -100,12 +100,11 @@ export default function CandidateWorkspace({ initialView, initialCompare }) {
     <div className="mx-auto w-full max-w-[1360px] px-4 py-7 pb-36 sm:pb-40 sm:px-8">
       {/* Top Header & Navigation Segmented Control */}
       <StudioPageHeader
-        breadcrumb="Candidates"
         title="Candidates"
         description="Review profiles, compare evidence, and move candidates through your hiring process."
         actions={
           <>
-            <div className="flex rounded-[10px] border border-line bg-surface p-1 shadow-xs" role="tablist" aria-label="View mode">
+            <div className="flex rounded-full bg-surface-container p-1" role="tablist" aria-label="View mode">
               {viewModes.map(({ id, label, icon: Icon }, idx) => (
                 <button
                   key={id}
@@ -115,8 +114,10 @@ export default function CandidateWorkspace({ initialView, initialCompare }) {
                   tabIndex={activeView === id ? 0 : -1}
                   onKeyDown={(e) => handleViewKeyDown(e, idx)}
                   onClick={() => updateParams({ view: id })}
-                  className={`flex cursor-pointer items-center gap-1.5 rounded-[8px] px-3 py-1.5 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-primary ${
-                    activeView === id ? 'bg-primary text-on-primary shadow-xs' : 'text-ink-muted hover:text-ink hover:bg-surface-alt'
+                  className={`flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-primary ${
+                    activeView === id
+                      ? 'bg-secondary-container text-on-secondary-container font-semibold'
+                      : 'text-ink-muted hover:text-ink hover:bg-surface-container-high font-medium'
                   }`}
                 >
                   <Icon className="h-4 w-4" strokeWidth={1.75} />
@@ -137,7 +138,13 @@ export default function CandidateWorkspace({ initialView, initialCompare }) {
       {/* Shared Filter Bar */}
       <div className="mb-6 flex flex-wrap items-center gap-3">
         <div className="min-w-[200px] max-w-[340px] flex-1">
-          <Input placeholder="Search by name, email, or skill" leftIcon={<Search className="h-4 w-4 text-ink-muted" />} value={searchQuery} onChange={(e) => updateParams({ search: e.target.value })} />
+          <Input
+            aria-label="Search candidates by name, email, or skill"
+            placeholder="Search by name, email, or skill"
+            leftIcon={<Search className="h-4 w-4 text-ink-muted" />}
+            value={searchQuery}
+            onChange={(e) => updateParams({ search: e.target.value })}
+          />
         </div>
         <div className="w-48 max-w-full">
           <Select
@@ -172,7 +179,17 @@ export default function CandidateWorkspace({ initialView, initialCompare }) {
         </div>
         <div className="flex flex-wrap items-center gap-1.5" aria-label="Filter candidates by stage">
           {FILTER_STAGES.map((st) => (
-            <button key={st} type="button" aria-pressed={stageFilter === st} onClick={() => updateParams({ stage: st === 'All' ? null : st })} className={`cursor-pointer rounded-[8px] border px-3 py-1.5 text-[13px] font-medium transition-colors ${stageFilter === st ? 'border-primary bg-primary text-on-primary' : 'border-line bg-surface text-ink-muted hover:bg-surface-alt hover:text-ink'}`}>
+            <button
+              key={st}
+              type="button"
+              aria-pressed={stageFilter === st}
+              onClick={() => updateParams({ stage: st === 'All' ? null : st })}
+              className={`cursor-pointer rounded-[8px] px-3 py-1.5 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-primary ${
+                stageFilter === st
+                  ? 'bg-secondary-container text-on-secondary-container font-semibold'
+                  : 'border border-outline-variant/70 bg-surface-container-lowest text-ink-muted hover:bg-surface-container hover:text-ink'
+              }`}
+            >
               {st} <span className="tabular-nums opacity-80">{stageCounts[st]}</span>
             </button>
           ))}
@@ -217,7 +234,7 @@ export default function CandidateWorkspace({ initialView, initialCompare }) {
 
       {/* Floating Bulk-Select Bar */}
       {selection.selectedForCompare.length >= 1 && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3 rounded-[12px] border border-line bg-surface px-5 py-3 shadow-2xl animate-in slide-in-from-bottom-3 duration-200">
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3 rounded-full border border-outline-variant/60 bg-surface-container-highest px-5 py-2.5 shadow-md">
           <span className="text-[14px] font-semibold text-ink">
             Compare ({selection.selectedForCompare.length} candidates)
           </span>

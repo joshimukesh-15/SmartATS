@@ -67,10 +67,9 @@ export default function JobsPage() {
   );
 
   return (
-    <div className="space-y-8 animate-fadeIn">
+    <div className="space-y-6 animate-fadeIn motion-reduce:animate-none">
       {/* Header */}
       <StudioPageHeader
-        breadcrumb="Openings"
         title="Job Openings"
         description="Specify mandatory competencies, inspect job description quality, and track candidate pipeline volume."
         actions={
@@ -88,6 +87,7 @@ export default function JobsPage() {
       {/* Filter / Search Bar */}
       <div className="flex items-center gap-4 max-w-sm">
         <Input
+          aria-label="Filter job openings or skills"
           placeholder="Filter openings or skills..."
           leftIcon={<Search className="w-4 h-4 text-ink-muted" strokeWidth={1.75} />}
           value={search}
@@ -135,7 +135,7 @@ export default function JobsPage() {
               return (
                 <div
                   key={job.job_id}
-                  className="p-4 rounded-[14px] border border-line bg-surface space-y-3 shadow-xs"
+                  className="p-4 rounded-[16px] border border-outline-variant/60 bg-surface-container-low space-y-3"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0 flex-1">
@@ -202,20 +202,23 @@ export default function JobsPage() {
           </div>
 
           {/* Desktop Table View (>= 768px) */}
-          <div className="hidden md:block rounded-[14px] border border-line bg-surface overflow-hidden shadow-xs">
+          <div className="hidden md:block rounded-[16px] border border-outline-variant/60 bg-surface-container-low overflow-hidden">
             <Table>
             <TableHeader>
               <TableRow>
                 <TableHead className="w-[28%]">Position Title</TableHead>
-                <TableHead className="w-[32%]">Required Skills</TableHead>
-                <TableHead className="w-[10%] text-center">Applicants</TableHead>
-                <TableHead className="w-[12%] text-center">Last Updated</TableHead>
-                <TableHead className="w-[18%] text-right">Actions</TableHead>
+                <TableHead className="w-[34%]">Required Skills</TableHead>
+                <TableHead className="w-[10%] text-center whitespace-nowrap">Applicants</TableHead>
+                <TableHead className="w-[12%] text-center whitespace-nowrap">Last Updated</TableHead>
+                <TableHead className="w-[16%] text-right whitespace-nowrap">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {filteredJobs.map((job) => {
                 const appCount = job.application_count ?? job.applications_count ?? 0;
+                const skills = job.required_skills || [];
+                const visibleSkills = skills.slice(0, 4);
+                const hiddenCount = Math.max(0, skills.length - 4);
                 const formattedDate = job.created_at
                   ? new Date(job.created_at).toLocaleDateString(undefined, {
                       month: 'short',
@@ -224,21 +227,26 @@ export default function JobsPage() {
                   : 'Recently';
 
                 return (
-                  <TableRow key={job.job_id} className="group hover:bg-surface-alt/40 transition-colors">
+                  <TableRow key={job.job_id} className="group hover:bg-surface-container transition-colors">
                     <TableCell>
                       <div className="font-semibold text-ink text-[15px]">{job.title}</div>
-                      <div className="text-[13px] text-ink-muted truncate max-w-xs mt-0.5">
+                      <p className="text-[13px] text-ink-muted line-clamp-2 mt-0.5 max-w-md leading-snug">
                         {job.description || 'No description provided'}
-                      </div>
+                      </p>
                     </TableCell>
 
                     <TableCell>
                       <div className="flex flex-wrap gap-1.5">
-                        {job.required_skills?.map((skill, sIdx) => (
+                        {visibleSkills.map((skill, sIdx) => (
                           <Tag key={sIdx} variant="default">
                             {skill}
                           </Tag>
                         ))}
+                        {hiddenCount > 0 && (
+                          <Tag variant="outline" title={skills.slice(4).join(', ')}>
+                            +{hiddenCount}
+                          </Tag>
+                        )}
                       </div>
                     </TableCell>
 

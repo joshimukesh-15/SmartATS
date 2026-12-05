@@ -1,6 +1,6 @@
 import { useState, useEffect, Suspense } from 'react';
 import { Outlet, useLocation, useNavigate, Link } from 'react-router-dom';
-import { Search, Plus, UploadCloud, GitCompare } from 'lucide-react';
+import { Search, UploadCloud, GitCompare } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import { CommandPalette } from '../components/CommandPalette';
 import { Button } from '../components/ui/Button';
@@ -26,6 +26,14 @@ export default function StudioLayout() {
   const location = useLocation();
   const navigate = useNavigate();
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   // Listen for unauthorized 401 events and redirect to login
   useEffect(() => {
@@ -55,33 +63,13 @@ export default function StudioLayout() {
     else pageTitle = 'Studio';
   }
 
-  // Derive contextual primary page action
+  // Contextual shortcut in top app bar without duplicating page header CTAs
   const renderPrimaryAction = () => {
     if (location.pathname.includes('/studio/jobs')) {
-      return (
-        <Button
-          variant="primary"
-          size="sm"
-          leftIcon={<Plus className="w-4 h-4" strokeWidth={1.75} />}
-          onClick={() => {
-            window.dispatchEvent(new CustomEvent('smartats:open-create-job'));
-          }}
-        >
-          New opening
-        </Button>
-      );
+      return null;
     }
     if (location.pathname.includes('/studio/upload')) {
-      return (
-        <Button
-          variant="primary"
-          size="sm"
-          leftIcon={<UploadCloud className="w-4 h-4" strokeWidth={1.75} />}
-          onClick={() => navigate('/studio/upload')}
-        >
-          Upload resumes
-        </Button>
-      );
+      return null;
     }
     if (location.pathname.includes('/studio/leaderboard') || location.pathname.includes('/studio/candidates')) {
       return (
@@ -95,7 +83,6 @@ export default function StudioLayout() {
         </Button>
       );
     }
-    // Default action (Overview, etc.)
     return (
       <Button
         variant="primary"
@@ -103,20 +90,26 @@ export default function StudioLayout() {
         leftIcon={<UploadCloud className="w-4 h-4" strokeWidth={1.75} />}
         onClick={() => navigate('/studio/upload')}
       >
-        Upload
+        Upload resumes
       </Button>
     );
   };
 
   return (
-    <div className="min-h-screen bg-canvas text-ink flex flex-col md:flex-row font-sans selection:bg-primary selection:text-on-primary">
-      {/* 232px Sidebar */}
+    <div className="min-h-screen bg-surface text-ink flex flex-col md:flex-row font-sans selection:bg-primary-container selection:text-on-primary-container">
+      {/* 240px M3 Navigation Drawer */}
       <Navbar />
 
       {/* Main Studio View Area */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Top Bar with Breadcrumb, Search Input with <Kbd>, and Primary Action */}
-        <header className="h-14 border-b border-line bg-surface/80 backdrop-blur-xl px-6 sm:px-8 flex items-center justify-between sticky top-0 z-20">
+        {/* M3 Top App Bar: shifts to container tone on scroll instead of shadow */}
+        <header
+          className={`h-16 border-b px-6 sm:px-8 flex items-center justify-between sticky top-0 z-20 transition-colors motion-reduce:transition-none ${
+            isScrolled
+              ? 'bg-surface-container border-outline-variant/70'
+              : 'bg-surface border-outline-variant/40'
+          }`}
+        >
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-[13px] text-ink-muted select-none">
             <Link to="/studio" className="hover:text-ink transition-colors font-medium">
@@ -126,16 +119,16 @@ export default function StudioLayout() {
             <span className="text-ink font-semibold">{pageTitle}</span>
           </div>
 
-          {/* Right Actions: Search with <Kbd> & Primary Page Action */}
+          {/* Right Actions: M3 Pill SearchBar + Contextual Action */}
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setCommandPaletteOpen(true)}
-              className="flex items-center gap-2.5 px-3 py-1.5 rounded-[8px] border border-line bg-surface hover:bg-surface-alt text-[13px] text-ink-muted hover:text-ink transition-colors cursor-pointer select-none"
+              className="flex items-center gap-2.5 h-9 px-4 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-[13px] text-ink-muted hover:text-ink transition-colors cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-primary"
               title="Search screens and actions (Ctrl+K)"
             >
-              <Search className="w-4 h-4 text-ink-subtle" strokeWidth={1.75} />
-              <span className="hidden sm:inline">Search...</span>
+              <Search className="w-4 h-4 text-ink-muted" strokeWidth={1.75} />
+              <span className="hidden sm:inline">Search studio...</span>
               <Kbd className="hidden sm:inline">Ctrl K</Kbd>
             </button>
 

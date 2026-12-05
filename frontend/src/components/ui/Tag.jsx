@@ -1,9 +1,9 @@
 const VARIANTS = {
-  default: 'bg-surface-alt text-ink border border-line',
-  matched: 'bg-surface-alt text-ink border border-line font-medium',
-  missing: 'bg-surface text-ink-muted border border-dashed border-line',
-  primary: 'bg-primary text-on-primary border border-primary',
-  outline: 'bg-transparent text-ink border border-line',
+  default: 'bg-surface-container text-ink border border-outline-variant/60',
+  matched: 'bg-secondary-container text-on-secondary-container border border-transparent font-medium',
+  missing: 'bg-surface text-ink-muted border border-dashed border-outline-variant',
+  primary: 'bg-primary-container text-on-primary-container border border-transparent',
+  outline: 'bg-transparent text-ink border border-outline-variant',
 };
 
 export function Tag({

@@ -1,4 +1,4 @@
-import { Check, CheckCircle2, Minus, Sparkles, Layers } from 'lucide-react';
+import { Check, CheckCircle2, Minus, Award, Layers } from 'lucide-react';
 import { Badge } from '../../../components/ui/Tag';
 
 export default function SkillsTab({ candidate, activeJob }) {
@@ -25,9 +25,9 @@ export default function SkillsTab({ candidate, activeJob }) {
     .filter((s) => !preferredMatchedSkills.some((p) => p.toLowerCase().trim() === s.toLowerCase().trim()));
 
   return (
-    <div className="space-y-4 animate-fadeIn">
+    <div className="space-y-4 animate-fadeIn motion-reduce:animate-none">
       {/* 1. Skill Coverage Metric Banner */}
-      <div className="p-4 rounded-[12px] bg-surface-alt/50 border border-line flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="p-4 rounded-[12px] bg-surface-container flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="space-y-0.5">
           <div className="text-[13px] font-semibold text-ink flex items-center gap-1.5">
             <Layers className="w-4 h-4 text-ink-muted" strokeWidth={1.75} />
@@ -43,13 +43,13 @@ export default function SkillsTab({ candidate, activeJob }) {
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="w-32 bg-surface rounded-[4px] h-2 border border-line overflow-hidden hidden sm:block">
+          <div className="w-32 bg-surface-container-highest rounded-[4px] h-2 overflow-hidden hidden sm:block">
             <div
-              className="bg-primary h-full rounded-[4px] transition-all duration-300"
+              className="bg-primary h-full rounded-[4px] transition-[width] duration-300 motion-reduce:transition-none"
               style={{ width: `${Math.min(coveragePercent, 100)}%` }}
             />
           </div>
-          <span className="px-2.5 py-1 rounded-[8px] bg-primary/10 border border-primary/20 text-primary font-bold text-[13px] tabular-nums shrink-0">
+          <span className="px-2.5 py-1 rounded-[8px] bg-primary-container text-on-primary-container font-bold text-[13px] tabular-nums shrink-0">
             {coveragePercent}% Verified
           </span>
         </div>
@@ -113,7 +113,7 @@ export default function SkillsTab({ candidate, activeJob }) {
       {preferredMatchedSkills.length > 0 && (
         <div className="pt-3 border-t border-line space-y-2">
           <div className="flex items-center gap-1.5 text-[13px] font-semibold text-ink">
-            <Sparkles className="w-3.5 h-3.5 text-primary" strokeWidth={1.75} />
+            <Award className="w-4 h-4 text-primary" strokeWidth={1.75} />
             <span>Preferred & Bonus Skills Found ({preferredMatchedSkills.length})</span>
           </div>
           <div className="flex flex-wrap gap-1.5">

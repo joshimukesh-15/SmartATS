@@ -59,42 +59,47 @@ export default function TableView({
     const isActive = sortBy === key;
     return (
       <th
-        onClick={() => handleSortClick(key)}
-        className={`py-3 font-medium cursor-pointer select-none group transition-colors hover:text-ink ${
+        className={`py-3 font-medium select-none ${
           alignment === 'right' ? 'text-right' : alignment === 'center' ? 'text-center' : 'text-left'
         } ${extraClasses}`}
       >
-        <div className={`inline-flex items-center gap-1 ${alignment === 'right' ? 'justify-end' : alignment === 'center' ? 'justify-center' : 'justify-start'}`}>
+        <button
+          type="button"
+          onClick={() => handleSortClick(key)}
+          className={`inline-flex items-center gap-1 cursor-pointer group hover:text-ink transition-colors focus-visible:outline-2 focus-visible:outline-primary rounded-[6px] ${
+            alignment === 'right' ? 'justify-end' : alignment === 'center' ? 'justify-center' : 'justify-start'
+          }`}
+        >
           <span>{label}</span>
           <ChevronDown
-            className={`w-4 h-4 transition-transform duration-200 ${
+            className={`w-4 h-4 transition-transform duration-200 motion-reduce:transition-none ${
               isActive ? (sortOrder === 'asc' ? 'rotate-180 text-primary' : 'rotate-0 text-primary') : 'opacity-0 group-hover:opacity-40'
             }`}
             strokeWidth={1.75}
           />
-        </div>
+        </button>
       </th>
     );
   };
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant/60 pb-3">
         <div>
           <h2 className="text-[18px] font-semibold tracking-tight text-ink">Leaderboard</h2>
           <p className="text-[13px] text-ink-muted">Ranking table sorted by deterministic composite matching scores.</p>
         </div>
-        <Button variant="secondary" size="sm" leftIcon={<SlidersHorizontal className="w-3.5 h-3.5 text-ink-muted" />} onClick={() => setIsWeightsOpen(true)}>
+        <Button variant="secondary" size="sm" leftIcon={<SlidersHorizontal className="w-3.5 h-3.5" />} onClick={() => setIsWeightsOpen(true)}>
           Weights
         </Button>
       </div>
 
       {isJobReScoring && (
-        <div data-testid="rescoring-banner" className="flex shrink-0 items-center gap-3 px-4 py-2 rounded-[10px] bg-surface-alt border border-line text-ink text-[13px] animate-fadeIn">
-          <span className="inline-block w-2.5 h-2.5 rounded-[2px] bg-primary animate-pulse shrink-0" />
+        <div data-testid="rescoring-banner" className="flex shrink-0 items-center gap-3 px-4 py-2.5 rounded-[12px] bg-primary-container/60 text-on-primary-container text-[13px] animate-fadeIn motion-reduce:animate-none">
+          <span className="inline-block w-3 h-3 border-2 border-primary border-t-transparent rounded-full animate-spin motion-reduce:animate-none shrink-0" aria-hidden="true" />
           <div className="flex-1 min-w-0">
-            <span className="font-semibold text-ink">Re-scoring in progress</span>
-            <span className="text-ink-muted ml-2">Corpus vectorizers and candidate scores are being recalculated in the background.</span>
+            <span className="font-semibold">Re-scoring in progress</span>
+            <span className="opacity-85 ml-2">Corpus vectorizers and candidate scores are being recalculated in the background.</span>
           </div>
           <StatusBadge status="Re-scoring" />
         </div>
@@ -113,27 +118,31 @@ export default function TableView({
           return (
             <div
               key={cand.application_id || idx}
-              onClick={() => handleRowClick(cand)}
-              className="p-4 rounded-[14px] border border-line bg-surface space-y-3 shadow-xs cursor-pointer hover:border-primary/40 transition-colors"
+              className="p-4 rounded-[16px] border border-outline-variant/60 bg-surface-container-low space-y-3"
             >
               <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-2.5 min-w-0">
+                <div className="flex items-center gap-2.5 min-w-0 flex-1">
                   <input
                     type="checkbox"
                     checked={Boolean(isCompared)}
-                    onClick={(e) => e.stopPropagation()}
                     onChange={() => selection?.handleToggleCompare(cand.application_id)}
-                    className="rounded-[4px] border-line accent-primary cursor-pointer shrink-0"
+                    className="rounded-[4px] border-outline accent-primary cursor-pointer shrink-0"
                     aria-label={`Select ${cleanName} for compare`}
                   />
-                  <span className={`inline-flex items-center justify-center w-6 h-6 rounded-[6px] text-[13px] font-semibold tabular-nums shrink-0 ${Number(cand.rank || idx + 1) === 1 ? 'rank-1-pill' : 'bg-surface-alt text-ink border border-line/60'}`}>
-                    {cand.rank || idx + 1}
-                  </span>
-                  <Avatar name={cleanName} size="sm" />
-                  <div className="min-w-0">
-                    <h3 className="font-semibold text-ink text-[15px] truncate">{cleanName}</h3>
-                    <div className="text-[13px] text-ink-muted truncate">{cand.candidate_email || '—'}</div>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleRowClick(cand)}
+                    className="flex items-center gap-2.5 min-w-0 flex-1 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-primary rounded-[8px]"
+                  >
+                    <span className={`inline-flex items-center justify-center w-6 h-6 rounded-[6px] text-[13px] font-semibold tabular-nums shrink-0 ${Number(cand.rank || idx + 1) === 1 ? 'rank-1-pill' : 'bg-surface-container text-ink'}`}>
+                      {cand.rank || idx + 1}
+                    </span>
+                    <Avatar name={cleanName} size="sm" />
+                    <div className="min-w-0">
+                      <h3 className="font-semibold text-ink text-[15px] truncate">{cleanName}</h3>
+                      <div className="text-[13px] text-ink-muted truncate">{cand.candidate_email || '—'}</div>
+                    </div>
+                  </button>
                 </div>
 
                 <div className="text-right shrink-0">
@@ -152,7 +161,7 @@ export default function TableView({
               />
 
               {/* Stage and info footer */}
-              <div className="flex items-center justify-between pt-2 border-t border-line text-[13px] text-ink-muted" onClick={(e) => e.stopPropagation()}>
+              <div className="flex items-center justify-between pt-2 border-t border-outline-variant/60 text-[13px] text-ink-muted">
                 <span className={`inline-flex items-center px-2 py-0.5 rounded-[8px] font-medium border ${stageConf.badge}`}>
                   {stageKey}
                 </span>
@@ -169,10 +178,10 @@ export default function TableView({
       </div>
 
       {/* Desktop Table View (>= 768px) */}
-      <div className="hidden md:block overflow-x-auto rounded-[14px] border border-line bg-surface shadow-xs">
+      <div className="hidden md:block overflow-x-auto rounded-[16px] border border-outline-variant/60 bg-surface-container-low">
         <table className="w-full border-collapse text-left text-[14px]">
           <thead>
-            <tr className="border-b border-line bg-surface-alt/40 text-[13px] text-ink-muted">
+            <tr className="border-b border-outline-variant/60 bg-surface-container text-[13px] text-ink-muted">
               <th className="hidden w-10 px-2 py-3 text-center sm:table-cell"><span className="sr-only">Compare Select</span></th>
               {renderSortHeader('rank', 'Rank', 'center', 'w-16 hidden sm:table-cell px-2')}
               {renderSortHeader('name', 'Candidate', 'left', 'px-3')}
@@ -182,7 +191,7 @@ export default function TableView({
               {renderSortHeader('score', 'Score', 'right', 'w-36 px-3')}
             </tr>
           </thead>
-          <tbody className="divide-y divide-line/60">
+          <tbody className="divide-y divide-outline-variant/50">
             {candidates.map((cand, idx) => {
               const id = cand.application_id ?? cand.id ?? cand.candidate_id;
               const breakdown = candidateBreakdowns.get(id) || computeBreakdown(cand, activeJob || {});
@@ -195,17 +204,27 @@ export default function TableView({
               const cleanName = displayName(cand.candidate_name);
 
               return (
-                <tr key={cand.application_id || idx} onClick={() => handleRowClick(cand)} className="cursor-pointer select-none transition-colors hover:bg-surface-alt/50">
-                  <td className="hidden px-2 py-3 text-center sm:table-cell" onClick={(e) => { e.stopPropagation(); selection?.handleToggleCompare(cand.application_id); }}>
-                    <input type="checkbox" checked={Boolean(isCompared)} onChange={() => {}} className="rounded-[4px] border-line accent-primary cursor-pointer" aria-label={`Select ${cleanName} for compare`} />
+                <tr key={cand.application_id || idx} className="select-none transition-colors hover:bg-surface-container">
+                  <td className="hidden px-2 py-3 text-center sm:table-cell">
+                    <input
+                      type="checkbox"
+                      checked={Boolean(isCompared)}
+                      onChange={() => selection?.handleToggleCompare(cand.application_id)}
+                      className="rounded-[4px] border-outline accent-primary cursor-pointer"
+                      aria-label={`Select ${cleanName} for compare`}
+                    />
                   </td>
                   <td className="hidden px-2 py-3 text-center sm:table-cell">
-                    <span className={`inline-flex items-center justify-center w-6 h-6 rounded-[6px] text-[13px] font-semibold tabular-nums ${Number(cand.rank || idx + 1) === 1 ? 'rank-1-pill' : 'bg-surface-alt text-ink border border-line/60'}`}>
+                    <span className={`inline-flex items-center justify-center w-6 h-6 rounded-[6px] text-[13px] font-semibold tabular-nums ${Number(cand.rank || idx + 1) === 1 ? 'rank-1-pill' : 'bg-surface-container text-ink'}`}>
                       {cand.rank || idx + 1}
                     </span>
                   </td>
                   <td className="py-3 px-3">
-                    <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => handleRowClick(cand)}
+                      className="flex items-center gap-3 text-left w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-primary rounded-[8px]"
+                    >
                       <Avatar name={cleanName} size="sm" />
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
@@ -222,19 +241,19 @@ export default function TableView({
                         )}
                         {matchedSkills.length > 0 && (
                           <div className="flex items-center gap-1 mt-1 flex-wrap">
-                            {visibleSkills.map((sk, sIdx) => <span key={sIdx} className="px-1.5 py-0.5 rounded-[4px] bg-surface text-ink text-[13px] border border-line">{sk}</span>)}
-                            {overflowSkills.length > 0 && <Tooltip content={overflowSkills.join(', ')}><span className="px-1.5 py-0.5 rounded-[4px] bg-surface-alt text-ink-muted text-[13px] border border-line cursor-help">+{overflowSkills.length}</span></Tooltip>}
+                            {visibleSkills.map((sk, sIdx) => <span key={sIdx} className="px-1.5 py-0.5 rounded-[4px] bg-surface-container text-ink text-[13px]">{sk}</span>)}
+                            {overflowSkills.length > 0 && <Tooltip content={overflowSkills.join(', ')}><span className="px-1.5 py-0.5 rounded-[4px] bg-surface-container-high text-ink-muted text-[13px] cursor-help">+{overflowSkills.length}</span></Tooltip>}
                             {cand.equivalent_skills && Object.keys(cand.equivalent_skills).length > 0 && (
-                              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[6px] text-[13px] bg-surface-alt text-ink font-medium border border-line">
+                              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[6px] text-[13px] bg-secondary-container text-on-secondary-container font-medium">
                                 <span className="tabular-nums">+{Object.keys(cand.equivalent_skills).length} equiv skill</span>
                               </span>
                             )}
                           </div>
                         )}
                       </div>
-                    </div>
+                    </button>
                   </td>
-                  <td className="px-2 py-3" onClick={(e) => e.stopPropagation()}>
+                  <td className="px-2 py-3">
                     <div className="relative inline-block text-left">
                       <button
                         type="button"
@@ -246,7 +265,7 @@ export default function TableView({
                         <ChevronDown className="w-4 h-4 opacity-60 ml-0.5" strokeWidth={1.75} />
                       </button>
                       {openStageMenuId === cand.application_id && (
-                        <div className="absolute left-0 mt-1 w-36 rounded-[8px] bg-surface border border-line shadow-xl z-30 py-1 animate-fadeIn">
+                        <div className="absolute left-0 mt-1 w-36 rounded-[12px] bg-surface-container-high border border-outline-variant/60 shadow-md z-30 py-1 animate-fadeIn motion-reduce:animate-none">
                           {STAGES.map((s) => {
                             const isCurrent = stageKey === s || (stageKey === 'Interview' && s === 'Interviewing');
                             return (

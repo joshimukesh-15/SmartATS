@@ -8,33 +8,33 @@ describe('StatusBadge component', () => {
     expect(container.firstChild).toBeNull();
   });
 
-  it('renders "Re-scoring" with champagne styling and pulse for "Re-scoring"', () => {
+  it('renders "Re-scoring" with tonal primary-container styling for "Re-scoring"', () => {
     render(<StatusBadge status="Re-scoring" />);
     const badge = screen.getByTestId('status-badge');
     expect(badge).toBeInTheDocument();
     expect(badge).toHaveTextContent('Re-scoring');
-    expect(badge.className).toContain('bg-champagne-soft');
+    expect(badge.className).toContain('bg-primary-container');
   });
 
-  it('renders "Processing" with pulse for "PROCESSING"', () => {
+  it('renders "Processing" with tonal primary-container styling for "PROCESSING"', () => {
     render(<StatusBadge status="PROCESSING" />);
     const badge = screen.getByTestId('status-badge');
     expect(badge).toBeInTheDocument();
     expect(badge).toHaveTextContent('Processing');
-    expect(badge.className).toContain('bg-champagne-soft');
+    expect(badge.className).toContain('bg-primary-container');
   });
 
   it('renders completed status correctly', () => {
     render(<StatusBadge status="COMPLETED" />);
     const badge = screen.getByTestId('status-badge');
     expect(badge).toHaveTextContent('Completed');
-    expect(badge.className).toContain('bg-emerald-500/10');
+    expect(badge.className).toContain('bg-secondary-container');
   });
 
   it('renders failed status correctly', () => {
     render(<StatusBadge status="FAILED" />);
     const badge = screen.getByTestId('status-badge');
     expect(badge).toHaveTextContent('Failed');
-    expect(badge.className).toContain('bg-rose-500/10');
+    expect(badge.className).toContain('bg-error-container');
   });
 });

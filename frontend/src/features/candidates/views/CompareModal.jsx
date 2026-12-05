@@ -67,10 +67,10 @@ export default function CompareModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-ink/40 backdrop-blur-xs animate-fadeIn">
-      <div className="relative flex flex-col w-full max-w-6xl max-h-[90vh] rounded-[16px] border border-line bg-surface shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-ink/40 backdrop-blur-xs animate-fadeIn motion-reduce:animate-none">
+      <div className="relative flex flex-col w-full max-w-6xl max-h-[90vh] rounded-[28px] border border-outline-variant/60 bg-surface-container-high shadow-md overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-line px-6 py-4 bg-surface-alt/30">
+        <div className="flex items-center justify-between border-b border-outline-variant/60 px-6 py-4 bg-surface-container">
           <div>
             <div className="flex items-center gap-2">
               <Users className="w-5 h-5 text-primary" strokeWidth={1.75} />
@@ -87,10 +87,10 @@ export default function CompareModal({
             <button
               type="button"
               onClick={() => setShowDiffOnly((prev) => !prev)}
-              className={`rounded-[8px] border px-3 py-1.5 text-[13px] font-medium transition-colors cursor-pointer ${
+              className={`rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-primary ${
                 showDiffOnly
-                  ? 'border-primary bg-primary text-on-primary'
-                  : 'border-line bg-surface text-ink-muted hover:bg-surface-alt hover:text-ink'
+                  ? 'bg-secondary-container text-on-secondary-container font-semibold'
+                  : 'border border-outline bg-transparent text-ink-muted hover:bg-surface-container-highest hover:text-ink'
               }`}
             >
               Differences only
@@ -106,7 +106,7 @@ export default function CompareModal({
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 rounded-[8px] text-ink-muted hover:text-ink hover:bg-surface-alt transition-colors"
+              className="p-2 rounded-full text-ink-muted hover:text-ink hover:bg-surface-container-highest transition-colors cursor-pointer"
               aria-label="Close comparison"
             >
               <X className="w-5 h-5" strokeWidth={1.75} />
@@ -115,11 +115,11 @@ export default function CompareModal({
         </div>
 
         {/* Content */}
-        <div className="flex-1 overflow-y-auto p-6">
+        <div className="flex-1 overflow-y-auto p-6 bg-surface-container-low">
           {compareLoading ? (
             <div className="space-y-4">
-              <div className="h-12 bg-surface-alt/70 animate-pulse rounded-[10px]" />
-              <div className="h-64 bg-surface-alt/40 animate-pulse rounded-[10px]" />
+              <div className="h-12 bg-surface-container rounded-[12px]" />
+              <div className="h-64 bg-surface-container rounded-[12px]" />
             </div>
           ) : comparedCandidates.length < 2 ? (
             <div className="text-center py-16 text-ink-muted text-[14px]">

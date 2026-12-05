@@ -9,11 +9,7 @@ export default function ScoreCard({
   return (
     <div className="space-y-5">
       {/* Score breakdown card */}
-      <div className="relative overflow-hidden rounded-[14px] border border-line bg-surface p-6 shadow-xs">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-12 -right-12 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(217,119,6,0.14),transparent_70%)]"
-        />
+      <div className="rounded-[16px] border border-outline-variant/60 bg-surface-container-low p-6">
         <h3 className="text-[17px] font-semibold text-ink">Score breakdown</h3>
         <p className="mt-1 mb-4 text-[14px] text-ink-muted">
           Final score is the sum of weighted points from four parts.
@@ -66,7 +62,7 @@ export default function ScoreCard({
           ))}
         </div>
 
-        <details className="mt-5 rounded-xl border border-line bg-surface-alt/40 px-3.5 py-2.5 text-[13px] text-ink-muted">
+        <details className="mt-5 rounded-[12px] bg-surface-container px-4 py-3 text-[13px] text-ink-muted">
           <summary className="cursor-pointer font-medium text-ink">Scoring explanation</summary>
           <p className="mt-2 leading-relaxed whitespace-pre-line text-[13px]">
             {candidate.score_explanation || breakdown.formulaSummary || 'Each pillar score is multiplied by its configured weight to calculate the total.'}
@@ -82,7 +78,7 @@ export default function ScoreCard({
           } gap-5`}
         >
           {insights.strengths.length > 0 && (
-            <div className="rounded-[14px] border border-line bg-surface p-6 shadow-xs">
+            <div className="rounded-[16px] border border-outline-variant/60 bg-surface-container-low p-6">
               <h3 className="text-[17px] font-semibold text-ink">Strengths</h3>
               <p className="mt-1 mb-4 text-[13px] text-ink-muted">From parts scoring 80% or more.</p>
               <ul className="space-y-2.5 text-[14px] text-ink">
@@ -97,13 +93,13 @@ export default function ScoreCard({
           )}
 
           {insights.gaps.length > 0 && (
-            <div className="rounded-[14px] border border-line bg-surface p-6 shadow-xs">
+            <div className="rounded-[16px] border border-outline-variant/60 bg-surface-container-low p-6">
               <h3 className="text-[17px] font-semibold text-ink">Gaps to review</h3>
               <p className="mt-1 mb-4 text-[13px] text-ink-muted">From parts scoring under 40%.</p>
               <ul className="space-y-2.5 text-[14px] text-ink">
                 {insights.gaps.map((gap) => (
                   <li key={gap} className="flex items-start gap-2.5">
-                    <span className="mt-1.5 h-2 w-2 shrink-0 rounded-[2px] border-2 border-line bg-surface-alt" />
+                    <span className="mt-1.5 h-2 w-2 shrink-0 rounded-[2px] bg-outline" />
                     <span>{gap}</span>
                   </li>
                 ))}

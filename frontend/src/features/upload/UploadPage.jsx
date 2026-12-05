@@ -176,10 +176,9 @@ export default function UploadPage() {
   };
 
   return (
-    <div className="space-y-8 animate-fadeIn max-w-4xl">
+    <div className="space-y-8 animate-fadeIn motion-reduce:animate-none max-w-4xl">
       {/* Header */}
       <StudioPageHeader
-        breadcrumb="Upload"
         title="Upload Resumes"
         description="Ingest applicant documents in PDF or DOCX format for background parsing, screening, and duplicate prevention."
       />
@@ -189,9 +188,11 @@ export default function UploadPage() {
 
       {/* 1. Job Selector */}
       <div className="space-y-2">
-        <label className="text-[13px] font-medium text-ink">Select Target Job Opening</label>
+        <label htmlFor="upload-job-select" className="text-[13px] font-medium text-ink block">
+          Select Target Job Opening
+        </label>
         {jobsLoading ? (
-          <div className="h-9 w-64 bg-surface-alt animate-pulse rounded-[10px]" />
+          <div className="h-10 w-64 bg-surface-container rounded-[8px]" />
         ) : jobs.length === 0 ? (
           <div className="flex items-center gap-3">
             <span className="text-[13px] text-ink-muted">No active openings.</span>
@@ -201,10 +202,11 @@ export default function UploadPage() {
           </div>
         ) : (
           <div className="max-w-md">
-            <Select value={currentJobId} onChange={(e) => setSelectedJobId(e.target.value)}>
+            <Select id="upload-job-select" value={currentJobId} onChange={(e) => setSelectedJobId(e.target.value)}>
               {jobs.map((job) => (
                 <option key={job.job_id} value={job.job_id}>
-                  {job.title} ({job.required_skills?.join(', ') || 'No required skills'})
+                  {job.title}
+                  {job.required_skills?.length ? ` (${job.required_skills.length} skills)` : ''}
                 </option>
               ))}
             </Select>

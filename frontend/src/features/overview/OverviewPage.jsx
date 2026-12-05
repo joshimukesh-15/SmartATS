@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Plus, UploadCloud, RefreshCw } from 'lucide-react';
+import { ArrowRight, Plus, RefreshCw } from 'lucide-react';
 import { useOverviewAnalytics, useJobs } from '../../hooks';
 import {
   StatStrip,
@@ -18,7 +18,7 @@ import PipelineFunnel from './PipelineFunnel';
 
 const CANONICAL_STAGE_META = [
   { stage: 'New', desc: 'Awaiting review', borderTone: 'border-l-line' },
-  { stage: 'Reviewing', desc: 'Screen in progress', borderTone: 'border-l-ink/35' },
+  { stage: 'Reviewing', desc: 'Under review', borderTone: 'border-l-ink/35' },
   { stage: 'Interviewing', desc: 'Panel scheduled', borderTone: 'border-l-ink/65' },
   { stage: 'Offer', desc: 'Offer extended', borderTone: 'border-l-primary' },
   { stage: 'Hired', desc: 'Offer accepted', borderTone: 'border-l-emerald-600' },
@@ -74,7 +74,7 @@ export default function OverviewPage() {
 
   if (isLoading) {
     return (
-      <div className="space-y-8 animate-fadeIn">
+      <div className="space-y-8 animate-fadeIn motion-reduce:animate-none">
         <div className="space-y-2">
           <Skeleton className="h-8 w-48" />
           <Skeleton className="h-4 w-72" />
@@ -94,7 +94,7 @@ export default function OverviewPage() {
       <Panel className="p-8 text-center space-y-4">
         <h3 className="text-[17px] font-semibold text-ink leading-[1.35]">Failed to load overview data</h3>
         <p className="text-[15px] leading-[1.6] text-ink-muted">
-          An error occurred while fetching system statistics.
+          Unable to reach the SmartATS metrics endpoint. Verify the backend service is running and retry.
         </p>
         <Button variant="secondary" onClick={() => refetchAnalytics()}>
           Retry
@@ -146,16 +146,15 @@ export default function OverviewPage() {
     : null;
 
   return (
-    <div className="space-y-8 animate-fadeIn">
+    <div className="space-y-6 animate-fadeIn motion-reduce:animate-none">
       {/* Header */}
       <StudioPageHeader
-        breadcrumb="Overview"
         title="Overview"
         description="Recruitment pipeline metrics, applicant review stages, and candidate fit benchmarks."
         actions={
           <>
             {lastUpdatedText && (
-              <span className="text-[13px] text-ink-muted bg-surface-alt px-2.5 py-1 rounded-[6px] border border-line">
+              <span className="text-[13px] text-ink-muted bg-surface-container px-3 py-1 rounded-full">
                 {lastUpdatedText}
               </span>
             )}
@@ -163,21 +162,14 @@ export default function OverviewPage() {
               type="button"
               onClick={() => refetchAnalytics()}
               disabled={analyticsFetching}
+              aria-label="Refresh overview metrics"
               title="Refresh overview metrics"
-              className="p-1.5 text-ink-muted hover:text-ink hover:bg-surface-alt rounded-[6px] border border-transparent hover:border-line transition-colors cursor-pointer disabled:opacity-50"
+              className="w-9 h-9 inline-flex items-center justify-center text-ink-muted hover:text-ink hover:bg-surface-container-high rounded-full transition-colors cursor-pointer disabled:opacity-50"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${analyticsFetching ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-4 h-4 ${analyticsFetching ? 'animate-spin motion-reduce:animate-none' : ''}`} />
             </button>
             <Button
               variant="secondary"
-              size="sm"
-              leftIcon={<UploadCloud className="w-4 h-4" strokeWidth={1.75} />}
-              onClick={() => navigate('/studio/upload')}
-            >
-              Upload resumes
-            </Button>
-            <Button
-              variant="primary"
               size="sm"
               leftIcon={<Plus className="w-4 h-4" strokeWidth={1.75} />}
               onClick={() => navigate('/studio/jobs')}
@@ -231,17 +223,18 @@ export default function OverviewPage() {
               }
             />
           ) : (
-            <div className="divide-y divide-line">
+            <div className="divide-y divide-outline-variant/60">
               {topCandidates.map((candidate, idx) => {
                 const score = Number(candidate.final_score ?? 0);
                 const stage = candidate.stage || 'New';
                 const appId = candidate.application_id;
 
                 return (
-                  <div
+                  <button
                     key={appId || idx}
+                    type="button"
                     onClick={() => navigate(appId ? `/studio/candidates?candidate=${appId}` : '/studio/candidates')}
-                    className="py-3 flex items-center justify-between gap-4 first:pt-0 last:pb-0 hover:bg-surface-alt/40 px-2 rounded-[8px] transition-colors cursor-pointer"
+                    className="w-full text-left py-3 flex items-center justify-between gap-4 first:pt-2 last:pb-2 hover:bg-surface-container px-2.5 rounded-[12px] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-primary"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <Avatar name={candidate.name} size="md" />
@@ -249,8 +242,8 @@ export default function OverviewPage() {
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
                           <span
-                            className={`inline-flex items-center justify-center px-1.5 py-0.2 rounded-[6px] text-[13px] font-semibold tabular-nums ${
-                              idx === 0 ? 'rank-1-pill' : 'text-ink-muted'
+                            className={`inline-flex items-center justify-center px-2 py-0.5 rounded-[8px] text-[12px] font-semibold tabular-nums ${
+                              idx === 0 ? 'rank-1-pill' : 'text-ink-muted bg-surface-container'
                             }`}
                           >
                             #{idx + 1}
@@ -259,10 +252,10 @@ export default function OverviewPage() {
                             {candidate.name || 'Candidate'}
                           </span>
                         </div>
-                        <div className="text-[13px] leading-[1.5] text-ink-muted flex items-center gap-2 truncate">
+                        <div className="text-[13px] leading-[1.5] text-ink-muted flex items-center gap-1.5 min-w-0">
                           <span className="truncate">{candidate.job_title || 'Position'}</span>
-                          <span className="text-ink-subtle">·</span>
-                          <span className="font-medium text-ink">{stage}</span>
+                          <span className="shrink-0 text-ink-subtle" aria-hidden="true">·</span>
+                          <span className="shrink-0 font-medium text-ink">{stage}</span>
                         </div>
                       </div>
                     </div>
@@ -276,7 +269,7 @@ export default function OverviewPage() {
                       </div>
                       <ScoreValue score={score} size="sm" />
                     </div>
-                  </div>
+                  </button>
                 );
               })}
             </div>

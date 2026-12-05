@@ -24,7 +24,7 @@ export function Tooltip({ children, content, side = 'top' }) {
       {visible && (
         <div
           role="tooltip"
-          className={`absolute ${positions[side]} z-50 px-2 py-1 text-[13px] font-normal text-on-primary bg-primary rounded-[6px] shadow-md pointer-events-none whitespace-nowrap animate-fadeIn`}
+          className={`absolute ${positions[side]} z-50 px-2.5 py-1 text-[13px] font-normal text-on-primary bg-primary rounded-[8px] shadow-md pointer-events-none whitespace-nowrap animate-fadeIn motion-reduce:animate-none`}
         >
           {content}
         </div>

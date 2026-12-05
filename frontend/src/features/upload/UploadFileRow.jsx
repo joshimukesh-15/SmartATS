@@ -83,8 +83,8 @@ export default function UploadFileRow({
 
       {/* Progress Bar (during upload & parsing) */}
       {isUploading && (
-        <div className="h-1.5 w-full bg-surface-alt rounded-[4px] overflow-hidden">
-          <div className="h-full bg-primary rounded-[4px] animate-pulse w-full transition-all duration-300" />
+        <div className="h-1.5 w-full bg-surface-container-highest rounded-[4px] overflow-hidden">
+          <div className="h-full bg-primary rounded-[4px] w-full transition-opacity duration-300 motion-reduce:transition-none" />
         </div>
       )}
 

@@ -28,8 +28,9 @@ export default function PipelineFunnel({ pipelineStages, defaultJobId }) {
 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-1">
         {pipelineStages.map((item, idx) => (
-          <div
+          <button
             key={item.stage}
+            type="button"
             onClick={() =>
               navigate(
                 defaultJobId
@@ -37,17 +38,17 @@ export default function PipelineFunnel({ pipelineStages, defaultJobId }) {
                   : `/studio/candidates?stage=${item.stage}`
               )
             }
-            className={`p-4 rounded-[10px] bg-surface-alt/40 border border-line border-l-4 ${item.borderTone} hover:bg-surface hover:-translate-y-0.5 hover:shadow-xs transition-all duration-200 cursor-pointer space-y-1.5`}
+            className="text-left p-4 rounded-[12px] bg-surface-container hover:bg-secondary-container/70 transition-colors cursor-pointer space-y-1.5 focus-visible:outline-2 focus-visible:outline-primary"
           >
             <div className="flex items-center justify-between text-[13px] font-medium">
               <span className="font-semibold text-ink">{item.stage}</span>
-              <span className="text-[13px] text-ink-muted opacity-60 tabular-nums">0{idx + 1}</span>
+              <span className="text-[12px] font-mono text-ink-muted tabular-nums">0{idx + 1}</span>
             </div>
             <div className="text-[26px] font-semibold text-ink tabular-nums leading-none">
               {item.count}
             </div>
-            <div className="text-[13px] leading-[1.5] text-ink-muted truncate">{item.desc}</div>
-          </div>
+            <div className="text-[13px] leading-snug text-ink-muted">{item.desc}</div>
+          </button>
         ))}
       </div>
     </Panel>

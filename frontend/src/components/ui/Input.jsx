@@ -14,12 +14,12 @@ export const Input = forwardRef(function Input(
       <input
         ref={ref}
         disabled={disabled}
-        className={`w-full h-9 rounded-[10px] border bg-surface text-ink text-[14px] placeholder:text-ink-subtle transition-colors focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed ${
+        className={`w-full h-10 rounded-[8px] border bg-surface-container-lowest text-ink text-[14px] placeholder:text-ink-muted transition-colors focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed ${
           leftIcon ? 'pl-9' : 'pl-3'
         } ${rightIcon ? 'pr-9' : 'pr-3'} ${
           error
-            ? 'border-danger focus-visible:outline-danger'
-            : 'border-line hover:border-ink-subtle'
+            ? 'border-error focus-visible:outline-error'
+            : 'border-outline hover:border-ink'
         } ${className}`}
         {...props}
       />

@@ -25,10 +25,10 @@ export default function CandidateListItem({
 
   return (
     <div
-      className={`group relative flex h-14 min-h-[56px] max-h-[56px] w-full items-center gap-2.5 rounded-[10px] border px-3 transition-colors ${
+      className={`group relative flex h-14 min-h-[56px] max-h-[56px] w-full items-center gap-2.5 rounded-[12px] px-3 transition-colors ${
         selected
-          ? 'border-primary/60 bg-champagne-soft dark:bg-surface-alt shadow-[inset_3px_0_0_0_var(--primary)]'
-          : 'border-line bg-surface hover:bg-surface-alt/70 hover:border-ink/25'
+          ? 'bg-secondary-container text-on-secondary-container'
+          : 'bg-surface-container-low hover:bg-surface-container border border-outline-variant/40'
       }`}
     >
       <div
@@ -40,7 +40,7 @@ export default function CandidateListItem({
           type="checkbox"
           checked={Boolean(compared)}
           onChange={onToggleCompare}
-          className="h-4 w-4 cursor-pointer rounded border-line accent-primary"
+          className="h-4 w-4 cursor-pointer rounded border-outline accent-primary"
           aria-label={`Add ${cleanName} to comparison`}
         />
       </div>
@@ -49,9 +49,9 @@ export default function CandidateListItem({
         type="button"
         onClick={onSelect}
         aria-current={selected ? 'true' : undefined}
-        className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-left select-none"
+        className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-left select-none focus-visible:outline-2 focus-visible:outline-primary rounded-[8px]"
       >
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line/60 bg-surface-alt text-[13px] font-semibold text-ink">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface-container-highest text-[13px] font-semibold text-ink">
           {initials}
         </div>
         <div className="min-w-0 flex-1">
@@ -59,7 +59,7 @@ export default function CandidateListItem({
           <div className="truncate text-[13px] text-ink-muted leading-tight flex items-center gap-1.5">
             <span>{stage}</span>
             <span>·</span>
-            <span className={Number(rank) === 1 ? 'font-semibold text-primary dark:text-champagne' : ''}>
+            <span className={Number(rank) === 1 ? 'font-semibold text-primary' : ''}>
               #{rank}
             </span>
           </div>

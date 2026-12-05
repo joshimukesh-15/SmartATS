@@ -2,7 +2,7 @@ import { Skeleton } from '../components/ui/Skeleton';
 
 export function RouteSkeleton() {
   return (
-    <div className="p-8 space-y-6 max-w-7xl mx-auto w-full animate-fadeIn">
+    <div className="p-8 space-y-6 max-w-7xl mx-auto w-full animate-fadeIn motion-reduce:animate-none">
       <div className="flex items-center justify-between pb-4 border-b border-line">
         <div className="space-y-2">
           <Skeleton className="h-7 w-48" />

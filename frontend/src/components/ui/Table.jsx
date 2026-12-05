@@ -14,7 +14,7 @@ export function Table({ children, className = '', ...props }) {
 export function TableHeader({ children, className = '', ...props }) {
   return (
     <thead
-      className={`border-b border-line bg-surface-alt/50 text-[13px] font-medium text-ink-muted ${className}`}
+      className={`border-b border-outline-variant/60 bg-surface-container text-[13px] font-medium text-ink-muted ${className}`}
       {...props}
     >
       {children}
@@ -24,7 +24,7 @@ export function TableHeader({ children, className = '', ...props }) {
 
 export function TableBody({ children, className = '', ...props }) {
   return (
-    <tbody className={`divide-y divide-line ${className}`} {...props}>
+    <tbody className={`divide-y divide-outline-variant/50 ${className}`} {...props}>
       {children}
     </tbody>
   );
@@ -33,8 +33,8 @@ export function TableBody({ children, className = '', ...props }) {
 export function TableRow({ children, className = '', active = false, ...props }) {
   return (
     <tr
-      className={`transition-colors hover:bg-surface-alt/60 ${
-        active ? 'bg-surface-alt' : ''
+      className={`transition-colors hover:bg-surface-container ${
+        active ? 'bg-secondary-container/50' : ''
       } ${className}`}
       {...props}
     >

@@ -73,20 +73,22 @@ export function Drawer({
   return (
     <div className="fixed inset-0 z-50 flex" role="dialog" aria-modal="true" aria-label={title}>
       {/* Backdrop */}
-      <div
-        className="fixed inset-0 bg-ink/40 backdrop-blur-xs transition-opacity"
+      <button
+        type="button"
+        aria-label="Close drawer"
+        tabIndex={-1}
+        className="fixed inset-0 bg-ink/40 backdrop-blur-xs transition-opacity motion-reduce:transition-none cursor-default"
         onClick={onClose}
-        aria-hidden="true"
       />
 
       {/* Panel */}
       <div
         ref={panelRef}
-        className={`fixed bg-surface text-ink shadow-2xl flex flex-col z-10 ${
+        className={`fixed bg-surface-container-low text-ink shadow-md flex flex-col z-10 ${
           sideClasses[side] || sideClasses.right
         } ${className}`}
       >
-        <div className="px-6 py-4 border-b border-line flex items-center justify-between bg-surface-alt/40">
+        <div className="px-6 py-4 border-b border-outline-variant/60 flex items-center justify-between bg-surface-container">
           <h3 className="text-[16px] font-semibold text-ink">{title}</h3>
           <button
             type="button"

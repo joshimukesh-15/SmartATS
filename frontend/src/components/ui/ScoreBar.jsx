@@ -40,14 +40,14 @@ export function ScoreBar({
         <div
           data-testid="score-bar-skills"
           style={{ width: `${skillsWidth}%` }}
-          className="bg-primary h-full transition-all duration-500 ease-out"
+          className="bg-primary h-full transition-[width] duration-500 motion-reduce:transition-none ease-out"
           title={`Skills: ${skillsWidth.toFixed(1)} pts`}
         />
         {/* Text Match Segment */}
         <div
           data-testid="score-bar-text"
           style={{ width: `${textWidth}%` }}
-          className="bg-ink/45 h-full transition-all duration-500 ease-out"
+          className="bg-tertiary h-full transition-[width] duration-500 motion-reduce:transition-none ease-out"
           title={`Text: ${textWidth.toFixed(1)} pts`}
         />
         {/* Experience & Education Segments (rendered when multi-pillar or experience/education points > 0) */}
@@ -56,13 +56,13 @@ export function ScoreBar({
             <div
               data-testid="score-bar-experience"
               style={{ width: `${expWidth}%` }}
-              className="bg-ink/80 h-full transition-all duration-500 ease-out"
+              className="bg-ink/75 h-full transition-[width] duration-500 motion-reduce:transition-none ease-out"
               title={`Experience: ${expWidth.toFixed(1)} pts`}
             />
             <div
               data-testid="score-bar-education"
               style={{ width: `${eduWidth}%` }}
-              className="bg-ink/20 h-full transition-all duration-500 ease-out"
+              className="bg-ink/25 h-full transition-[width] duration-500 motion-reduce:transition-none ease-out"
               title={`Education: ${eduWidth.toFixed(1)} pts`}
             />
           </>
@@ -75,17 +75,17 @@ export function ScoreBar({
             Skills: {skillsPoints.toFixed(1)}
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-[2px] bg-ink/45" />
+            <span className="w-2 h-2 rounded-[2px] bg-tertiary" />
             Text: {textMatchPoints.toFixed(1)}
           </span>
           {isMulti && (
             <>
               <span className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-[2px] bg-ink/80" />
+                <span className="w-2 h-2 rounded-[2px] bg-ink/75" />
                 Exp: {experiencePoints.toFixed(1)}
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-[2px] bg-ink/20 border border-line" />
+                <span className="w-2 h-2 rounded-[2px] bg-ink/25 border border-outline-variant" />
                 Edu: {educationPoints.toFixed(1)}
               </span>
             </>

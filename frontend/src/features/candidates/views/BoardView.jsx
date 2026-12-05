@@ -94,15 +94,15 @@ export default function BoardView({
               return (
                 <div
                   key={stage}
-                  className="flex w-[280px] shrink-0 flex-col rounded-[14px] border border-line bg-surface p-3 shadow-xs"
+                  className="flex w-[280px] shrink-0 flex-col rounded-[16px] bg-surface-container-low p-3"
                 >
                 {/* Column Header */}
-                <div className="mb-3 flex items-center justify-between border-b border-line/60 pb-2.5">
+                <div className="mb-3 flex items-center justify-between border-b border-outline-variant/60 pb-2.5">
                   <div className="flex items-center gap-2">
                     <span className={`h-2 w-2 rounded-[2px] ${dotColor}`} />
                     <span className="text-[14px] font-semibold text-ink">{stage}</span>
                   </div>
-                  <span className="rounded-[8px] bg-surface-alt px-2 py-0.5 text-[13px] font-semibold tabular-nums text-ink-muted">
+                  <span className="rounded-[8px] bg-surface-container px-2 py-0.5 text-[13px] font-semibold tabular-nums text-ink-muted">
                     {stageList.length}
                   </span>
                 </div>
@@ -110,7 +110,7 @@ export default function BoardView({
                 {/* Cards List */}
                 <div className="flex-1 space-y-2.5 overflow-y-auto min-h-[140px]">
                   {stageList.length === 0 ? (
-                    <div className="flex h-24 items-center justify-center rounded-[10px] border border-dashed border-line/60 text-center text-[13px] text-ink-subtle">
+                    <div className="flex h-24 items-center justify-center rounded-[12px] border border-dashed border-outline-variant text-center text-[13px] text-ink-muted">
                       No candidates
                     </div>
                   ) : (
@@ -121,18 +121,11 @@ export default function BoardView({
                       const cleanName = displayName(cand.candidate_name);
 
                       return (
-                        <div
+                        <button
                           key={id}
-                          role="button"
-                          tabIndex={0}
+                          type="button"
                           onClick={() => handleCardClick(cand)}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter' || e.key === ' ') {
-                              e.preventDefault();
-                              handleCardClick(cand);
-                            }
-                          }}
-                          className="group cursor-pointer rounded-[10px] border border-line bg-surface p-3 transition-all hover:border-primary/40 hover:bg-surface-alt/40 shadow-xs"
+                          className="w-full text-left group cursor-pointer rounded-[12px] border border-outline-variant/50 bg-surface-container-lowest p-3 transition-colors hover:bg-surface-container focus-visible:outline-2 focus-visible:outline-primary"
                         >
                           <div className="flex items-start gap-2.5">
                             <Avatar name={cleanName} size="sm" />
@@ -165,19 +158,19 @@ export default function BoardView({
                               {cand.matched_skills.slice(0, 2).map((sk) => (
                                 <span
                                   key={sk}
-                                  className="rounded-[6px] border border-line bg-surface-alt px-1.5 py-0.5 text-[13px] text-ink-muted"
+                                  className="rounded-[6px] bg-surface-container px-1.5 py-0.5 text-[13px] text-ink-muted"
                                 >
                                   {sk}
                                 </span>
                               ))}
                               {cand.matched_skills.length > 2 && (
-                                <span className="text-[13px] text-ink-subtle">
+                                <span className="text-[13px] text-ink-muted">
                                   +{cand.matched_skills.length - 2}
                                 </span>
                               )}
                             </div>
                           )}
-                        </div>
+                        </button>
                       );
                     })
                   )}

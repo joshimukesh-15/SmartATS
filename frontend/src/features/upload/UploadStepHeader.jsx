@@ -8,7 +8,7 @@ const UPLOAD_STEPS = [
 
 export default function UploadStepHeader({ activeStep }) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 p-1.5 rounded-[12px] bg-surface border border-line shadow-xs select-none">
+    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 p-2 rounded-[16px] bg-surface-container select-none">
       {UPLOAD_STEPS.map((step) => {
         const isActive = activeStep === step.id;
         const isComplete = activeStep > step.id;
@@ -16,21 +16,21 @@ export default function UploadStepHeader({ activeStep }) {
         return (
           <div
             key={step.id}
-            className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-[8px] transition-colors ${
+            className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-[12px] transition-colors motion-reduce:transition-none ${
               isActive
-                ? 'bg-surface-alt text-ink font-semibold border border-line'
+                ? 'bg-secondary-container text-on-secondary-container font-semibold'
                 : isComplete
-                  ? 'text-ink-muted bg-surface'
-                  : 'text-ink-subtle bg-surface'
+                  ? 'text-ink bg-surface-container-low'
+                  : 'text-ink-muted bg-transparent'
             }`}
           >
             <span
-              className={`w-6 h-6 rounded-[6px] text-[13px] font-semibold flex items-center justify-center tabular-nums shrink-0 ${
+              className={`w-6 h-6 rounded-full text-[12px] font-semibold flex items-center justify-center tabular-nums shrink-0 ${
                 isActive
                   ? 'bg-primary text-on-primary'
                   : isComplete
-                    ? 'bg-primary/10 text-primary'
-                    : 'bg-surface-alt text-ink-subtle'
+                    ? 'bg-primary/15 text-primary'
+                    : 'bg-surface-container-high text-ink-muted'
               }`}
             >
               {isComplete ? (

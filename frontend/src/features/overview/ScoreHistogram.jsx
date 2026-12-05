@@ -20,7 +20,7 @@ export default function ScoreHistogram({ histogramBuckets, totalEvaluated, maxBu
       ) : (
         <div className="space-y-3 pt-2">
           {/* 6 Vertical Bars */}
-          <div className="grid grid-cols-6 gap-2 sm:gap-3 items-end h-36 pt-4 pb-2 border-b border-line">
+          <div className="grid grid-cols-6 gap-2 sm:gap-3 items-end h-36 pt-4 pb-2 border-b border-outline-variant/60">
             {histogramBuckets.map((bucket) => {
               const fillPercent =
                 bucket.count > 0
@@ -35,15 +35,15 @@ export default function ScoreHistogram({ histogramBuckets, totalEvaluated, maxBu
                   </span>
 
                   {/* Bar Track & Fill */}
-                  <div className="w-full h-24 bg-surface-alt/50 rounded-[6px] p-0.5 flex items-end justify-center">
+                  <div className="w-full h-24 bg-surface-container rounded-[8px] p-0.5 flex items-end justify-center">
                     <div
                       style={{ height: `${fillPercent}%` }}
-                      className={`w-full rounded-[4px] transition-all duration-500 ${
+                      className={`w-full rounded-[6px] transition-[height] duration-500 motion-reduce:transition-none ${
                         bucket.tone === 'high'
                           ? 'bg-primary'
                           : bucket.tone === 'mid'
-                            ? 'bg-ink/60'
-                            : 'bg-ink/25'
+                            ? 'bg-tertiary'
+                            : 'bg-outline-variant'
                       }`}
                       title={`${bucket.label}: ${bucket.count} candidate(s)`}
                     />
@@ -58,17 +58,17 @@ export default function ScoreHistogram({ histogramBuckets, totalEvaluated, maxBu
             })}
           </div>
 
-          <div className="flex items-center justify-between text-[13px] text-ink-muted pt-1">
+          <div className="flex items-center justify-between text-[13px] text-ink-muted pt-1 flex-wrap gap-2">
             <span className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-[2px] bg-primary" />
+              <span className="w-2.5 h-2.5 rounded-[3px] bg-primary" />
               <span>80%–100% Fit</span>
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-[2px] bg-ink/60" />
+              <span className="w-2.5 h-2.5 rounded-[3px] bg-tertiary" />
               <span>60%–79% Moderate</span>
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-[2px] bg-ink/25 border border-line" />
+              <span className="w-2.5 h-2.5 rounded-[3px] bg-outline-variant" />
               <span>&lt;60% Review</span>
             </span>
           </div>

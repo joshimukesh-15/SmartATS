@@ -75,10 +75,9 @@ export default function AnalyticsPage() {
   });
 
   return (
-    <div className="space-y-8 animate-fadeIn max-w-5xl">
+    <div className="space-y-8 animate-fadeIn motion-reduce:animate-none max-w-5xl">
       {/* Header */}
       <StudioPageHeader
-        breadcrumb="Analytics"
         title="Skill Gap Analytics"
         description="Aggregate competency frequency, talent pool coverage, and missing qualification trends."
         actions={
@@ -143,7 +142,7 @@ export default function AnalyticsPage() {
             {/* Score Distribution */}
             <Panel className="p-5 sm:p-6 space-y-6">
               <div className="space-y-1">
-                <h2 className="text-[17px] font-semibold text-ink leading-[1.35]">Score distribution</h2>
+                <h2 className="text-[17px] font-semibold text-ink leading-[1.35]">Score Distribution</h2>
                 <p className="text-[13px] leading-[1.5] text-ink-muted">
                   Candidate suitability distribution across score tiers.
                 </p>
@@ -166,15 +165,15 @@ export default function AnalyticsPage() {
                             {count} ({pct.toFixed(0)}%)
                           </span>
                         </div>
-                        <div className="h-2 w-full rounded-[4px] bg-surface-alt overflow-hidden">
+                        <div className="h-2 w-full rounded-[4px] bg-surface-container overflow-hidden">
                           <div
                             style={{ width: `${pct}%` }}
-                            className={`h-full rounded-[4px] transition-all duration-500 ${
+                            className={`h-full rounded-[4px] transition-[width] duration-500 motion-reduce:transition-none ${
                               bucket === '80-100%'
                                 ? 'bg-primary'
                                 : bucket === '60-79%'
-                                ? 'bg-ink/60'
-                                : 'bg-ink/25'
+                                ? 'bg-tertiary'
+                                : 'bg-outline-variant'
                             }`}
                           />
                         </div>
@@ -188,7 +187,7 @@ export default function AnalyticsPage() {
             {/* Stage Distribution */}
             <Panel className="p-5 sm:p-6 space-y-6">
               <div className="space-y-1">
-                <h2 className="text-[17px] font-semibold text-ink leading-[1.35]">Review pipeline stages</h2>
+                <h2 className="text-[17px] font-semibold text-ink leading-[1.35]">Review Pipeline Stages</h2>
                 <p className="text-[13px] leading-[1.5] text-ink-muted">
                   Current applicant progression across hiring stages.
                 </p>
@@ -205,7 +204,7 @@ export default function AnalyticsPage() {
                     return (
                       <div
                         key={stage}
-                        className="p-3.5 rounded-[10px] bg-surface-alt/40 border border-line space-y-1"
+                        className="p-3.5 rounded-[12px] bg-surface-container space-y-1"
                       >
                         <div className="text-[13px] font-medium text-ink-muted">{stage}</div>
                         <div className="text-[22px] font-semibold text-ink tabular-nums leading-none">
@@ -224,7 +223,7 @@ export default function AnalyticsPage() {
             {/* Matched Skills Frequency (Horizontal Bars with Right-Aligned Values, Matched in Primary) */}
             <Panel className="p-5 sm:p-6 space-y-6">
               <div className="space-y-1">
-                <h2 className="text-[17px] font-semibold text-ink leading-[1.35]">Verified skill coverage</h2>
+                <h2 className="text-[17px] font-semibold text-ink leading-[1.35]">Verified Skill Coverage</h2>
                 <p className="text-[13px] leading-[1.5] text-ink-muted">
                   Percentage of applicants possessing required competencies.
                 </p>
@@ -250,10 +249,10 @@ export default function AnalyticsPage() {
                         </span>
                       </div>
                       {/* Horizontal bar in primary */}
-                      <div className="h-2.5 w-full rounded-[4px] bg-surface-alt overflow-hidden">
+                      <div className="h-2.5 w-full rounded-[4px] bg-surface-container overflow-hidden">
                         <div
                           style={{ width: `${item.percent}%` }}
-                          className="h-full bg-primary transition-all duration-500 rounded-[4px]"
+                          className="h-full bg-primary transition-[width] duration-500 motion-reduce:transition-none rounded-[4px]"
                         />
                       </div>
                     </div>
@@ -265,7 +264,7 @@ export default function AnalyticsPage() {
             {/* Missing Skills Frequency (Tonal Graphite Scale) */}
             <Panel className="p-5 sm:p-6 space-y-6">
               <div className="space-y-1">
-                <h2 className="text-[17px] font-semibold text-ink leading-[1.35]">Common skill gaps</h2>
+                <h2 className="text-[17px] font-semibold text-ink leading-[1.35]">Common Skill Gaps</h2>
                 <p className="text-[13px] leading-[1.5] text-ink-muted">
                   Competencies most frequently absent in the applicant pool.
                 </p>
@@ -290,11 +289,11 @@ export default function AnalyticsPage() {
                           Missing in {item.missingCount} {item.missingCount === 1 ? 'resume' : 'resumes'} ({item.percent.toFixed(0)}%)
                         </span>
                       </div>
-                      {/* Horizontal bar in tonal graphite scale */}
-                      <div className="h-2.5 w-full rounded-[4px] bg-surface-alt overflow-hidden">
+                      {/* Horizontal bar in Material 3 tonal scale */}
+                      <div className="h-2.5 w-full rounded-full bg-surface-container overflow-hidden">
                         <div
                           style={{ width: `${item.percent}%` }}
-                          className="h-full bg-slate-steel transition-all duration-500 rounded-[4px]"
+                          className="h-full bg-tertiary transition-[width] duration-500 motion-reduce:transition-none rounded-full"
                         />
                       </div>
                     </div>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Sparkles, AlertTriangle, CheckCircle2 } from 'lucide-react';
+import { SlidersHorizontal, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import { Dialog, Input, Button, toast } from '../../components/ui';
 import { useCreateJob, useCheckJobQuality } from '../../hooks';
 
@@ -105,10 +105,11 @@ export default function CreateJobDialog({ isOpen, onClose }) {
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[13px] font-medium text-ink">Job Description</label>
+          <label htmlFor="create-job-desc" className="text-[13px] font-medium text-ink">Job Description</label>
           <textarea
+            id="create-job-desc"
             rows={4}
-            className="w-full rounded-[10px] border border-line bg-surface p-3 text-[14px] text-ink placeholder:text-ink-subtle focus-visible:outline-2 focus-visible:outline-primary"
+            className="w-full rounded-[8px] border border-outline bg-surface-container-lowest p-3 text-[14px] text-ink placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-primary"
             placeholder="Outline core responsibilities, qualifications, and stack requirements..."
             value={formData.description}
             onChange={(e) => setFormData({ ...formData, description: e.target.value })}
@@ -169,7 +170,7 @@ export default function CreateJobDialog({ isOpen, onClose }) {
               type="button"
               variant="outline"
               size="sm"
-              leftIcon={<Sparkles className="w-4 h-4 text-primary" strokeWidth={1.75} />}
+              leftIcon={<SlidersHorizontal className="w-4 h-4 text-primary" strokeWidth={1.75} />}
               loading={checkQualityMutation.isPending}
               onClick={handleRunDraftQualityCheck}
             >

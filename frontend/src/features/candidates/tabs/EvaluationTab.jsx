@@ -55,7 +55,7 @@ export default function EvaluationTab({ candidate, breakdown }) {
   ].filter(Boolean);
 
   return (
-    <div className="space-y-4 animate-fadeIn">
+    <div className="space-y-4 animate-fadeIn motion-reduce:animate-none">
       {/* 1. Score Progress Bar */}
       <div className="rounded-[12px] border border-line bg-surface p-4 space-y-2">
         <div className="flex items-center justify-between text-[13px]">

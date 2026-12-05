@@ -7,8 +7,8 @@ export function Panel({
 }) {
   return (
     <Component
-      className={`rounded-[14px] border border-line shadow-xs ${
-        subtle ? 'bg-surface-alt' : 'bg-surface'
+      className={`rounded-[16px] border border-outline-variant/60 ${
+        subtle ? 'bg-surface-container' : 'bg-surface-container-low'
       } ${className}`}
       {...props}
     >

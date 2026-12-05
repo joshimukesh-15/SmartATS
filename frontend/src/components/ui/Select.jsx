@@ -10,10 +10,10 @@ export const Select = forwardRef(function Select(
       <select
         ref={ref}
         disabled={disabled}
-        className={`w-full h-9 appearance-none pl-3 pr-8 rounded-[10px] border bg-surface text-ink text-[14px] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed ${
+        className={`w-full h-10 appearance-none pl-3 pr-8 rounded-[8px] border bg-surface-container-lowest text-ink text-[14px] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed ${
           error
-            ? 'border-danger focus-visible:outline-danger'
-            : 'border-line hover:border-ink-subtle'
+            ? 'border-error focus-visible:outline-error'
+            : 'border-outline hover:border-ink'
         } ${className}`}
         {...props}
       >
