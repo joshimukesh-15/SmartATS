@@ -106,8 +106,8 @@ export default function StudioLayout() {
         <header
           className={`h-16 border-b px-4 sm:px-8 flex items-center justify-between gap-2 sticky top-0 z-20 transition-colors motion-reduce:transition-none ${
             isScrolled
-              ? 'bg-surface-container border-outline-variant/70'
-              : 'bg-surface border-outline-variant/40'
+              ? 'bg-surface-container-lowest border-outline-variant shadow-[var(--shadow-sm)]'
+              : 'bg-surface border-outline-variant'
           }`}
         >
           {/* Breadcrumb */}
@@ -125,7 +125,7 @@ export default function StudioLayout() {
               type="button"
               onClick={() => setCommandPaletteOpen(true)}
               aria-label="Search screens and actions"
-              className="flex items-center justify-center gap-2.5 h-9 px-2.5 sm:px-4 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-[13px] text-ink-muted hover:text-ink transition-colors cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-primary"
+              className="flex items-center justify-center gap-2.5 h-9 px-2.5 sm:px-4 rounded-full bg-surface-container-lowest hover:bg-surface-container-low border border-outline-variant text-[13px] text-ink-muted hover:text-ink shadow-[var(--shadow-sm)] transition-colors cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-primary"
               title="Search screens and actions (Ctrl+K)"
             >
               <Search className="w-4 h-4 text-ink-muted shrink-0" strokeWidth={1.75} />

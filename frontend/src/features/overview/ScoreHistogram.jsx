@@ -35,7 +35,7 @@ export default function ScoreHistogram({ histogramBuckets, totalEvaluated, maxBu
                   </span>
 
                   {/* Bar Track & Fill */}
-                  <div className="w-full h-24 bg-surface-container rounded-[8px] p-0.5 flex items-end justify-center">
+                  <div className="w-full h-24 bg-surface-container-low border border-outline-variant/60 rounded-[8px] p-0.5 flex items-end justify-center">
                     <div
                       style={{ height: `${fillPercent}%` }}
                       className={`w-full rounded-[6px] transition-[height] duration-500 motion-reduce:transition-none ${
@@ -43,7 +43,7 @@ export default function ScoreHistogram({ histogramBuckets, totalEvaluated, maxBu
                           ? 'bg-primary'
                           : bucket.tone === 'mid'
                             ? 'bg-tertiary'
-                            : 'bg-warning'
+                            : 'bg-[#E4E4E7] dark:bg-[#27272A]'
                       }`}
                       title={`${bucket.label}: ${bucket.count} candidate(s)`}
                     />
@@ -68,7 +68,7 @@ export default function ScoreHistogram({ histogramBuckets, totalEvaluated, maxBu
               <span>60%–79% Moderate</span>
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-[3px] bg-warning" />
+              <span className="w-2.5 h-2.5 rounded-[3px] bg-[#E4E4E7] dark:bg-[#27272A]" />
               <span>&lt;60% Review</span>
             </span>
           </div>

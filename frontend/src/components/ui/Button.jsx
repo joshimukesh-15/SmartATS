@@ -2,13 +2,13 @@ import { forwardRef } from 'react';
 
 const VARIANTS = {
   primary:
-    'bg-primary text-on-primary border border-transparent hover:bg-primary-hover active:opacity-95',
+    'bg-primary text-on-primary border border-transparent hover:bg-primary-hover shadow-[var(--shadow-sm)]',
   secondary:
-    'bg-secondary-container hover:bg-surface-container-highest active:opacity-95 border border-transparent text-on-secondary-container',
-  ghost: 'bg-transparent hover:bg-surface-container active:bg-surface-container-high text-primary border border-transparent',
-  danger: 'bg-error text-on-error hover:opacity-90 active:opacity-95 border border-transparent',
+    'bg-surface-container-lowest hover:bg-surface-container-low border border-outline-variant hover:border-[var(--border-strong)] text-ink shadow-[var(--shadow-xs)]',
+  ghost: 'bg-transparent hover:bg-surface-container active:bg-surface-container-high text-ink-muted hover:text-ink border border-transparent',
+  danger: 'bg-error text-on-error hover:bg-danger-hover border border-transparent shadow-[var(--shadow-sm)]',
   outline:
-    'bg-transparent hover:bg-surface-container active:bg-surface-container-high border border-outline text-primary',
+    'bg-transparent hover:bg-surface-container-low active:bg-surface-container border border-[var(--border-strong)] text-ink',
 };
 
 const SIZES = {

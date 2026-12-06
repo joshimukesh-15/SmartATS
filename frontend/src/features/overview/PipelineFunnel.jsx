@@ -38,7 +38,7 @@ export default function PipelineFunnel({ pipelineStages, defaultJobId }) {
                   : `/studio/candidates?stage=${item.stage}`
               )
             }
-            className="text-left p-4 rounded-[12px] bg-surface-container hover:bg-secondary-container/70 transition-colors cursor-pointer space-y-1.5 focus-visible:outline-2 focus-visible:outline-primary"
+            className="text-left p-4 rounded-[10px] bg-surface-container-low border border-outline-variant hover:border-[var(--border-strong)] hover:bg-surface-container/70 transition-colors cursor-pointer space-y-1.5 focus-visible:outline-2 focus-visible:outline-primary"
           >
             <div className="flex items-center justify-between text-[13px] font-medium">
               <span className="font-semibold text-ink">{item.stage}</span>

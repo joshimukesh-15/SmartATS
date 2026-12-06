@@ -19,8 +19,8 @@ export function FeaturesGridSection() {
             <div
               className="panel"
               data-fx="gradient-mesh"
-              data-fx-palette='{"bg":"#ebd8c5","surface":"#f6ebe0","ink":"#241812","muted":"#664e41","accent":"#c44f29"}'
-              style={{ '--p-h': '300px', '--ground-bg': '#ebd8c5', '--ground-surface': '#f6ebe0', '--ground-accent': '#c44f29' }}
+              data-fx-palette='{"bg":"#EFECE8","surface":"#F7F7F8","ink":"#18181B","muted":"#52525B","accent":"#6E5644"}'
+              style={{ '--p-h': '300px', '--ground-bg': '#EFECE8', '--ground-surface': '#F7F7F8', '--ground-accent': '#6E5644' }}
             >
               <div className="stage stage--fade-br" style={{ '--fade-h': '32px' }}>
                 <div
@@ -175,9 +175,9 @@ export function FeaturesGridSection() {
               className="panel"
               style={{
                 '--p-h': '300px',
-                '--ground-bg': '#eeddd5',
-                '--ground-surface': '#f9eff2',
-                '--ground-accent': '#9c254d',
+                '--ground-bg': '#EBEBEF',
+                '--ground-surface': '#F7F7F8',
+                '--ground-accent': '#18181B',
               }}
             >
               <div className="stage stage--fade-b" style={{ '--fade-h': '28px' }}>

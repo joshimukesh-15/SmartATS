@@ -3,8 +3,8 @@
 - **Stack**: React 19, Vite 8, Tailwind CSS v4, TanStack Query, Lucide React (`frontend/`); FastAPI (`backend/`)
 - **Platforms**: `web`
 - **Style**: `editorial + enterprise workbench on web, 2026-12-06`
-- **Brand Color**: Warm Alabaster Linen (`#fcf8f3`) & Roasted Espresso (`#140f0c`), anchored by Terracotta Copper (`#b8431e` / `#f08056`), Burgundy Claret (`#9c254d` / `#eb6b93`), and Warm Bronze (`#9a6338` / `#d49b6a`) — replaces previously retired green, amber, and cobalt palettes.
-- **Typography**: `Mona Sans` UI sans-serif & `Geist Mono` monospace/shortcuts, tabular numerals (`tabular-nums`) for scores and pipeline counts
+- **Brand Color**: Architectural Pure White (`#FFFFFF`), Soft Pearl Zinc (`#F7F7F8` sidebar, `#E4E4E7` borders), Obsidian Ink (`#18181B`), and Warm Bronze-Pewter combined accent (`#6E5644` / `#594435` light, `#C9B5A3` on `#09090B` / `#18181B` dark) — zero blue, green, red, emerald, or violet.
+- **Typography**: `Geist` & `Geist Mono`, tabular numerals (`tabular-nums`) for scores and pipeline counts
 - **Top Tasks**:
   1. Screen and rank applicants across the four-pillar scorecard (`/studio/candidates`)
   2. Move candidates through the 6-stage hiring pipeline (`New -> Reviewing -> Interviewing -> Offer -> Hired / Rejected`) with confirmation notes

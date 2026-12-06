@@ -27,7 +27,7 @@ export default function CandidateListItem({
     <div
       className={`group relative flex h-[60px] min-h-[60px] w-full items-center gap-2.5 border-l-[3px] px-3.5 transition-colors motion-reduce:transition-none ${
         selected
-          ? 'border-l-primary bg-secondary-container/50 text-ink'
+          ? 'border-l-primary bg-primary-container/45 text-ink'
           : 'border-l-transparent bg-transparent hover:bg-surface-container/60'
       }`}
     >

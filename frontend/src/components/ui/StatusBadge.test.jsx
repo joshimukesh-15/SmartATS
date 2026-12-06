@@ -28,7 +28,7 @@ describe('StatusBadge component', () => {
     render(<StatusBadge status="COMPLETED" />);
     const badge = screen.getByTestId('status-badge');
     expect(badge).toHaveTextContent('Completed');
-    expect(badge.className).toContain('bg-secondary-container');
+    expect(badge.className).toContain('bg-success-container');
   });
 
   it('renders failed status correctly', () => {

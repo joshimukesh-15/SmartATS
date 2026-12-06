@@ -51,7 +51,7 @@ export default function PipelineStepper({
               type="button"
               onClick={() => workflow.handleStageButtonClick(nextStage.id)}
               disabled={workflow.isUpdatingStage}
-              className="inline-flex min-h-[32px] cursor-pointer items-center gap-1.5 rounded-[8px] bg-primary/10 px-3 py-1 text-[12px] font-semibold text-primary transition-colors hover:bg-primary/18 focus-visible:outline-2 focus-visible:outline-primary"
+              className="inline-flex min-h-[32px] cursor-pointer items-center gap-1.5 rounded-[8px] bg-primary-container px-3 py-1 text-[12px] font-semibold text-on-primary-container transition-colors hover:bg-primary hover:text-on-primary focus-visible:outline-2 focus-visible:outline-primary"
             >
               <span>Advance to {nextStage.label}</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -92,8 +92,10 @@ export default function PipelineStepper({
               : id === 'Offer'
                 ? 'bg-warning-container text-on-warning-container font-semibold'
                 : id === 'Reviewing'
-                  ? 'bg-tertiary-container text-on-tertiary-container font-semibold'
-                  : 'bg-primary-container text-on-primary-container font-semibold';
+                  ? 'bg-info-container text-on-info-container font-semibold'
+                  : id === 'Interviewing'
+                    ? 'bg-primary-container text-on-primary-container font-semibold'
+                    : 'bg-surface-container text-ink font-semibold';
 
           return (
             <button

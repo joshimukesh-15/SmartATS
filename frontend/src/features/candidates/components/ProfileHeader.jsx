@@ -24,9 +24,9 @@ export default function ProfileHeader({
   const initials = getInitials(cleanName);
 
   return (
-    <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant/60 bg-surface-container-lowest/95 px-5 py-3.5 sm:px-6 backdrop-blur-md">
+    <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant bg-surface-container-lowest px-5 py-3.5 sm:px-6">
       <div className="flex items-center gap-3 min-w-0">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-secondary-container text-on-secondary-container text-[14px] font-semibold">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface-container-low border border-outline-variant text-ink text-[14px] font-semibold">
           {initials}
         </div>
         <div className="min-w-0">

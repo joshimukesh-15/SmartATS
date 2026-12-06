@@ -5,7 +5,7 @@ function getFitVerdict(score) {
     return { label: 'Strong match', badgeClass: 'bg-success-container text-on-success-container' };
   }
   if (score >= 60) {
-    return { label: 'Moderate fit', badgeClass: 'bg-tertiary-container text-on-tertiary-container' };
+    return { label: 'Moderate fit', badgeClass: 'bg-info-container text-on-info-container' };
   }
   return { label: 'Needs review', badgeClass: 'bg-warning-container text-on-warning-container' };
 }

@@ -252,10 +252,10 @@ export function AppFrameSection() {
                     gap: '1px',
                   }}
                 >
-                  <span className="smartats-bar-seg" style={{ width: `${active.skillsPts}%`, background: '#b8431e' }} />
-                  <span className="smartats-bar-seg" style={{ width: `${active.expPts}%`, background: '#2b1b14' }} />
-                  <span className="smartats-bar-seg" style={{ width: `${active.textPts}%`, background: '#9c254d' }} />
-                  <span className="smartats-bar-seg" style={{ width: `${active.eduPts}%`, background: '#9a6338' }} />
+                  <span className="smartats-bar-seg" style={{ width: `${active.skillsPts}%`, background: '#6E5644' }} />
+                  <span className="smartats-bar-seg" style={{ width: `${active.expPts}%`, background: '#27272A' }} />
+                  <span className="smartats-bar-seg" style={{ width: `${active.textPts}%`, background: '#A1A1AA' }} />
+                  <span className="smartats-bar-seg" style={{ width: `${active.eduPts}%`, background: '#E4E4E7' }} />
                 </div>
 
                 <dl
@@ -268,22 +268,22 @@ export function AppFrameSection() {
                   }}
                 >
                   <dt style={{ color: 'var(--u-muted)', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                    <i className="smartats-legend-dot" style={{ background: '#b8431e' }} aria-hidden="true" />
+                    <i className="smartats-legend-dot" style={{ background: '#6E5644' }} aria-hidden="true" />
                     Skills coverage ({Math.round(weights.skills * 100)}%)
                   </dt>
                   <dd className="mono" style={{ margin: 0 }}>{active.skillsPts.toFixed(1)} pts</dd>
                   <dt style={{ color: 'var(--u-muted)', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                    <i className="smartats-legend-dot" style={{ background: '#2b1b14' }} aria-hidden="true" />
+                    <i className="smartats-legend-dot" style={{ background: '#27272A' }} aria-hidden="true" />
                     Experience tenure ({Math.round(weights.exp * 100)}%)
                   </dt>
                   <dd className="mono" style={{ margin: 0 }}>{active.expPts.toFixed(1)} pts</dd>
                   <dt style={{ color: 'var(--u-muted)', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                    <i className="smartats-legend-dot" style={{ background: '#9c254d' }} aria-hidden="true" />
+                    <i className="smartats-legend-dot" style={{ background: '#A1A1AA' }} aria-hidden="true" />
                     TF-IDF lexical match ({Math.round(weights.text * 100)}%)
                   </dt>
                   <dd className="mono" style={{ margin: 0 }}>{active.textPts.toFixed(1)} pts</dd>
                   <dt style={{ color: 'var(--u-muted)', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                    <i className="smartats-legend-dot" style={{ background: '#9a6338' }} aria-hidden="true" />
+                    <i className="smartats-legend-dot" style={{ background: '#E4E4E7' }} aria-hidden="true" />
                     Education tier ({Math.round(weights.edu * 100)}%)
                   </dt>
                   <dd className="mono" style={{ margin: 0 }}>{active.eduPts.toFixed(1)} pts</dd>

@@ -117,10 +117,10 @@ export default function ListView({
   };
 
   return (
-    <div className="rounded-[16px] border border-outline-variant/70 bg-surface-container-lowest overflow-hidden grid grid-cols-1 lg:grid-cols-[340px_minmax(0,1fr)] items-stretch">
+    <div className="rounded-[14px] border border-outline-variant bg-surface-container-lowest shadow-[var(--shadow-sm)] overflow-hidden grid grid-cols-1 lg:grid-cols-[340px_minmax(0,1fr)] items-stretch">
       {/* Unified Left Candidate Rail */}
       <aside
-        className={`flex flex-col border-outline-variant/60 lg:border-r bg-surface-container-low/40 lg:sticky lg:top-16 lg:max-h-[calc(100vh-96px)] ${
+        className={`flex flex-col border-outline-variant lg:border-r bg-surface-container-low/55 lg:sticky lg:top-16 lg:max-h-[calc(100vh-96px)] ${
           hasUrlSelection ? 'hidden lg:flex' : 'flex'
         }`}
         aria-label="Candidates"

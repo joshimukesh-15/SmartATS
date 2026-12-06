@@ -45,11 +45,11 @@ export const STAGE_CONFIG = {
   },
   Reviewing: {
     label: 'Reviewing',
-    variant: 'default',
-    color: 'tertiary',
-    badge: 'bg-tertiary-container text-on-tertiary-container font-medium border border-transparent',
-    dot: 'bg-tertiary',
-    accent: 'border-tertiary',
+    variant: 'info',
+    color: 'info',
+    badge: 'bg-info-container text-on-info-container font-medium border border-transparent',
+    dot: 'bg-info',
+    accent: 'border-info',
   },
   Interviewing: {
     label: 'Interviewing',

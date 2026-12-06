@@ -28,7 +28,7 @@ export function StatusBadge({ status, size = 'sm', className = '' }) {
     badgeStyle = 'bg-surface-container text-ink-muted border border-outline-variant/60';
   } else if (isCompleted) {
     label = 'Completed';
-    badgeStyle = 'bg-secondary-container text-on-secondary-container border border-transparent';
+    badgeStyle = 'bg-success-container text-on-success-container border border-transparent';
   } else if (isFailed || upper === 'REJECTED') {
     label = upper === 'REJECTED' ? 'Rejected' : 'Failed';
     badgeStyle = 'bg-error-container text-on-error-container border border-transparent';
@@ -43,10 +43,10 @@ export function StatusBadge({ status, size = 'sm', className = '' }) {
     badgeStyle = 'bg-primary-container text-on-primary-container border border-transparent';
   } else if (upper === 'REVIEWING') {
     label = 'Reviewing';
-    badgeStyle = 'bg-tertiary-container text-on-tertiary-container border border-transparent';
+    badgeStyle = 'bg-info-container text-on-info-container border border-transparent';
   } else if (isDuplicate) {
     label = 'Duplicate';
-    badgeStyle = 'bg-surface-container text-ink-muted border border-outline-variant/60';
+    badgeStyle = 'bg-surface-container text-ink-muted border border-outline-variant';
   }
 
   const sizeClass = size === 'md' ? 'px-3 py-1 text-[13px]' : 'px-2.5 py-0.5 text-[13px]';

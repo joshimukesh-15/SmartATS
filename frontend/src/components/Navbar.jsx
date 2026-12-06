@@ -95,13 +95,13 @@ export default function Navbar({ activeTab: _activeTab, setActiveTab: _setActive
                         key={item.path}
                         to={item.path}
                         onClick={() => setMobileOpen(false)}
-                        className={`flex items-center gap-3 px-4 py-3 rounded-full text-[14px] transition-colors ${
+                        className={`flex items-center gap-3 px-4 py-3 rounded-[10px] text-[14px] transition-colors ${
                           active
-                            ? 'bg-secondary-container text-on-secondary-container font-semibold'
-                            : 'text-ink-muted hover:text-ink hover:bg-surface-container-high font-medium'
+                            ? 'bg-primary-container text-on-primary-container font-semibold'
+                            : 'text-ink-muted hover:text-ink hover:bg-surface-container font-medium'
                         }`}
                       >
-                        <Icon className="w-4 h-4 shrink-0" strokeWidth={active ? 2 : 1.75} />
+                        <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-primary' : ''}`} strokeWidth={active ? 2 : 1.75} />
                         <span>{item.label}</span>
                       </NavLink>
                     );
@@ -138,8 +138,8 @@ export default function Navbar({ activeTab: _activeTab, setActiveTab: _setActive
         </div>
       </Drawer>
 
-      {/* Desktop 240px M3 Navigation Drawer */}
-      <aside className="hidden md:flex flex-col justify-between w-[240px] shrink-0 min-h-screen bg-surface-container-low border-r border-outline-variant/40 p-3.5 sticky top-0 h-screen overflow-y-auto">
+      {/* Desktop 240px Studio Sidebar */}
+      <aside className="hidden md:flex flex-col justify-between w-[240px] shrink-0 min-h-screen bg-surface-container-low border-r border-outline-variant p-3.5 sticky top-0 h-screen overflow-y-auto">
         <div className="space-y-6">
           {/* Logo / Brand Header */}
           <div className="px-3 pt-1.5 pb-1">
@@ -171,13 +171,13 @@ export default function Navbar({ activeTab: _activeTab, setActiveTab: _setActive
                       <NavLink
                         key={item.path}
                         to={item.path}
-                        className={`flex items-center gap-3 px-4 py-2.5 rounded-full text-[14px] transition-colors select-none ${
+                        className={`flex items-center gap-3 px-3.5 py-2.5 rounded-[10px] text-[14px] transition-colors select-none ${
                           active
-                            ? 'bg-secondary-container text-on-secondary-container font-semibold'
-                            : 'text-ink-muted hover:text-ink hover:bg-surface-container-high font-medium'
+                            ? 'bg-primary-container text-on-primary-container font-semibold'
+                            : 'text-ink-muted hover:text-ink hover:bg-surface-container font-medium'
                         }`}
                       >
-                        <Icon className="w-4 h-4 shrink-0" strokeWidth={active ? 2 : 1.75} />
+                        <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-primary' : ''}`} strokeWidth={active ? 2 : 1.75} />
                         <span>{item.label}</span>
                       </NavLink>
                     );
@@ -189,7 +189,7 @@ export default function Navbar({ activeTab: _activeTab, setActiveTab: _setActive
         </div>
 
         {/* Footer: Public Site, Sign out & Theme Toggle */}
-        <div className="pt-3 border-t border-outline-variant/40 space-y-1">
+        <div className="pt-3 border-t border-outline-variant space-y-1">
           <NavLink
             to="/"
             className="flex items-center gap-3 px-4 py-2.5 rounded-full text-[13px] text-ink-muted hover:text-ink hover:bg-surface-container-high transition-colors font-medium"

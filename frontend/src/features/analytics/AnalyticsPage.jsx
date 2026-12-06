@@ -174,8 +174,8 @@ export default function AnalyticsPage() {
                                 : bucket === '60-79%'
                                   ? 'bg-tertiary'
                                   : bucket === '40-59%'
-                                    ? 'bg-warning'
-                                    : 'bg-outline-variant'
+                                    ? 'bg-[#A1A1AA] dark:bg-[#52525B]'
+                                    : 'bg-[#E4E4E7] dark:bg-[#27272A]'
                             }`}
                           />
                         </div>
@@ -206,7 +206,7 @@ export default function AnalyticsPage() {
                     return (
                       <div
                         key={stage}
-                        className="p-3.5 rounded-[12px] bg-surface-container space-y-1"
+                        className="p-3.5 rounded-[10px] bg-surface-container-low border border-outline-variant space-y-1"
                       >
                         <div className="text-[13px] font-medium text-ink-muted">{stage}</div>
                         <div className="text-[22px] font-semibold text-ink tabular-nums leading-none">
@@ -291,11 +291,11 @@ export default function AnalyticsPage() {
                           Missing in {item.missingCount} {item.missingCount === 1 ? 'resume' : 'resumes'} ({item.percent.toFixed(0)}%)
                         </span>
                       </div>
-                      {/* Horizontal bar in Material 3 tonal scale */}
+                      {/* Supporting bar in muted brown */}
                       <div className="h-2.5 w-full rounded-full bg-surface-container overflow-hidden">
                         <div
                           style={{ width: `${item.percent}%` }}
-                          className="h-full bg-warning transition-[width] duration-500 motion-reduce:transition-none rounded-full"
+                          className="h-full bg-tertiary transition-[width] duration-500 motion-reduce:transition-none rounded-full"
                         />
                       </div>
                     </div>

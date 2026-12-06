@@ -7,7 +7,7 @@ import { computeBreakdown } from '../../../lib/score';
 
 const STAGE_DOT_MAP = {
   New: 'bg-ink-subtle',
-  Reviewing: 'bg-tertiary',
+  Reviewing: 'bg-info',
   Interviewing: 'bg-primary',
   Offer: 'bg-warning',
   Hired: 'bg-success',

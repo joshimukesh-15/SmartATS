@@ -60,9 +60,9 @@ export function ArchitectureSection() {
         <div
           className="panel fill"
           style={{
-            '--ground-bg': '#ebd8c5',
-            '--ground-surface': '#f6ebe0',
-            '--ground-accent': '#b8431e',
+            '--ground-bg': '#EFECE8',
+            '--ground-surface': '#F7F7F8',
+            '--ground-accent': '#6E5644',
           }}
         >
           <div className="dg" role="img" aria-label={DIAGRAM_ALT} data-diagram={DIAGRAM_SPEC} />
