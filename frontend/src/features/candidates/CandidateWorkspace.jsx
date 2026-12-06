@@ -96,15 +96,18 @@ export default function CandidateWorkspace({ initialView, initialCompare }) {
     }
   };
 
+  const hasActiveFilters = Boolean(searchQuery.trim() || stageFilter !== 'All' || minScoreFilter > 0);
+  const resetFilters = () => updateParams({ search: null, stage: null, minScore: null });
+
   return (
     <div className="mx-auto w-full max-w-[1360px] px-4 py-7 pb-36 sm:pb-40 sm:px-8">
-      {/* Top Header & Navigation Segmented Control */}
+      {/* Top Header & Workspace View/Job Switcher */}
       <StudioPageHeader
         title="Candidates"
         description="Review profiles, compare evidence, and move candidates through your hiring process."
         actions={
-          <>
-            <div className="flex rounded-full bg-surface-container p-1" role="tablist" aria-label="View mode">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex rounded-full bg-surface-container p-1 border border-outline-variant/40" role="tablist" aria-label="View mode">
               {viewModes.map(({ id, label, icon: Icon }, idx) => (
                 <button
                   key={id}
@@ -125,74 +128,117 @@ export default function CandidateWorkspace({ initialView, initialCompare }) {
                 </button>
               ))}
             </div>
-            <div className="w-56 max-w-full">
+            <div className="w-60 max-w-full">
               <Select aria-label="Choose a job" value={activeJobId} onChange={(e) => updateParams({ job: e.target.value, jobId: e.target.value, candidate: null })}>
                 {!jobs.length && <option value="">No job selected</option>}
                 {jobs.map((job) => <option key={job.job_id} value={job.job_id}>{job.title}</option>)}
               </Select>
             </div>
-          </>
+          </div>
         }
       />
 
-      {/* Shared Filter Bar */}
-      <div className="mb-6 flex flex-wrap items-center gap-3">
-        <div className="min-w-[200px] max-w-[340px] flex-1">
-          <Input
-            aria-label="Search candidates by name, email, or skill"
-            placeholder="Search by name, email, or skill"
-            leftIcon={<Search className="h-4 w-4 text-ink-muted" />}
-            value={searchQuery}
-            onChange={(e) => updateParams({ search: e.target.value })}
-          />
+      {/* Structured 2-Zone Filter & Stage Navigation Bar */}
+      <div className="mb-5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="relative min-w-[260px] flex-1 sm:max-w-[380px]">
+            <Input
+              aria-label="Search candidates by name, email, or skill"
+              placeholder="Search by name, email, or skill"
+              leftIcon={<Search className="h-4 w-4 text-ink-muted" />}
+              value={searchQuery}
+              onChange={(e) => updateParams({ search: e.target.value })}
+              className={searchQuery ? 'pr-9' : ''}
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => updateParams({ search: null })}
+                aria-label="Clear search"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-ink-muted hover:bg-surface-container hover:text-ink cursor-pointer focus-visible:outline-2 focus-visible:outline-primary"
+              >
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            )}
+          </div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="w-48 max-w-full">
+              <Select
+                aria-label="Sort candidates"
+                value={`${sortBy}-${sortOrder}`}
+                onChange={(e) => {
+                  const [newSort, newOrder] = e.target.value.split('-');
+                  updateParams({ sort: newSort, order: newOrder });
+                }}
+              >
+                <option value="score-desc">Score: High to Low</option>
+                <option value="score-asc">Score: Low to High</option>
+                <option value="name-asc">Name: A to Z</option>
+                <option value="name-desc">Name: Z to A</option>
+                <option value="newest-desc">Newest first</option>
+                <option value="stage-asc">Stage</option>
+              </Select>
+            </div>
+            <div className="w-36 max-w-full">
+              <Select
+                aria-label="Filter by minimum score"
+                value={minScoreFilter ? String(minScoreFilter) : '0'}
+                onChange={(e) => updateParams({ minScore: e.target.value === '0' ? null : e.target.value })}
+              >
+                <option value="0">All scores</option>
+                <option value="50">Score ≥ 50%</option>
+                <option value="60">Score ≥ 60%</option>
+                <option value="70">Score ≥ 70%</option>
+                <option value="80">Score ≥ 80%</option>
+                <option value="90">Score ≥ 90%</option>
+              </Select>
+            </div>
+          </div>
         </div>
-        <div className="w-48 max-w-full">
-          <Select
-            aria-label="Sort candidates"
-            value={`${sortBy}-${sortOrder}`}
-            onChange={(e) => {
-              const [newSort, newOrder] = e.target.value.split('-');
-              updateParams({ sort: newSort, order: newOrder });
-            }}
+
+        {/* Clean Underline Stage Tab Rail + Optional Filter Reset */}
+        <div className="flex items-center justify-between gap-3 border-b border-outline-variant/60">
+          <div
+            className="flex items-center gap-1 overflow-x-auto"
+            aria-label="Filter candidates by stage"
           >
-            <option value="score-desc">Score: High to Low</option>
-            <option value="score-asc">Score: Low to High</option>
-            <option value="name-asc">Name: A to Z</option>
-            <option value="name-desc">Name: Z to A</option>
-            <option value="newest-desc">Newest first</option>
-            <option value="stage-asc">Stage</option>
-          </Select>
-        </div>
-        <div className="w-36 max-w-full">
-          <Select
-            aria-label="Filter by minimum score"
-            value={minScoreFilter ? String(minScoreFilter) : '0'}
-            onChange={(e) => updateParams({ minScore: e.target.value === '0' ? null : e.target.value })}
-          >
-            <option value="0">All scores</option>
-            <option value="50">Score ≥ 50%</option>
-            <option value="60">Score ≥ 60%</option>
-            <option value="70">Score ≥ 70%</option>
-            <option value="80">Score ≥ 80%</option>
-            <option value="90">Score ≥ 90%</option>
-          </Select>
-        </div>
-        <div className="flex flex-wrap items-center gap-1.5" aria-label="Filter candidates by stage">
-          {FILTER_STAGES.map((st) => (
+            {FILTER_STAGES.map((st) => {
+              const isSelected = stageFilter === st;
+              return (
+                <button
+                  key={st}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => updateParams({ stage: st === 'All' ? null : st })}
+                  className={`-mb-px inline-flex shrink-0 cursor-pointer items-center gap-2 border-b-2 px-3 py-2 text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-primary ${
+                    isSelected
+                      ? 'border-primary text-ink font-semibold'
+                      : 'border-transparent text-ink-muted hover:text-ink hover:border-outline-variant font-medium'
+                  }`}
+                >
+                  <span>{st}</span>
+                  <span
+                    className={`rounded-full px-1.5 py-0.5 text-[11px] tabular-nums leading-none ${
+                      isSelected
+                        ? 'bg-secondary-container text-on-secondary-container font-semibold'
+                        : 'bg-surface-container text-ink-muted'
+                    }`}
+                  >
+                    {stageCounts[st]}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          {hasActiveFilters && (
             <button
-              key={st}
               type="button"
-              aria-pressed={stageFilter === st}
-              onClick={() => updateParams({ stage: st === 'All' ? null : st })}
-              className={`cursor-pointer rounded-[8px] px-3 py-1.5 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-primary ${
-                stageFilter === st
-                  ? 'bg-secondary-container text-on-secondary-container font-semibold'
-                  : 'border border-outline-variant/70 bg-surface-container-lowest text-ink-muted hover:bg-surface-container hover:text-ink'
-              }`}
+              onClick={resetFilters}
+              className="mb-1 shrink-0 rounded-full px-2.5 py-1 text-[12px] font-medium text-primary hover:bg-primary/10 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-primary"
             >
-              {st} <span className="tabular-nums opacity-80">{stageCounts[st]}</span>
+              Reset filters
             </button>
-          ))}
+          )}
         </div>
       </div>
 
@@ -221,7 +267,7 @@ export default function CandidateWorkspace({ initialView, initialCompare }) {
       ) : (
         <>
           {activeView === 'list' && (
-            <ListView candidates={candidates} activeJob={activeJob} activeJobId={activeJobId} selection={selection} workflow={workflow} computeBreakdownFn={computeBreakdown} />
+            <ListView candidates={candidates} activeJob={activeJob} activeJobId={activeJobId} selection={selection} workflow={workflow} computeBreakdownFn={computeBreakdown} onResetFilters={hasActiveFilters ? resetFilters : null} />
           )}
           {activeView === 'table' && (
             <TableView candidates={candidates} rawCandidates={rawCandidates} activeJob={activeJob} activeJobId={activeJobId} selection={selection} workflow={workflow} isJobReScoring={isJobReScoring} sortBy={sortBy} sortOrder={sortOrder} onSort={(key, order) => updateParams({ sort: key, order })} />

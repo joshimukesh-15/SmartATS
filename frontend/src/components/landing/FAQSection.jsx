@@ -15,6 +15,10 @@ const FAQS = [
     q: 'How does resume OCR read scanned PDFs?',
     a: 'PyMuPDF extracts text layers first. When extracted characters fall below threshold, the intake worker invokes local Tesseract OCR.',
   },
+  {
+    q: 'Can hiring teams adjust weights per role?',
+    a: 'Yes. Each opening can emphasize skill coverage, tenure, TF-IDF match, or degree weights while preserving repeatable ranking math.',
+  },
 ];
 
 const RUNTIME_CHECKS = [

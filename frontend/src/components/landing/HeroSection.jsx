@@ -8,6 +8,17 @@ export function HeroSection({ onEnterApp }) {
             <p className="hero__lead">
               Four weighted pillars score PDF and Word resumes in 3.4 ms per file on your own server.
             </p>
+            <p
+              className="mono"
+              style={{
+                marginTop: '12px',
+                fontSize: '12px',
+                lineHeight: 1.5,
+                color: 'var(--u-muted)',
+              }}
+            >
+              98.8% F1 · 1.000 NDCG@3 · SHA-256 dedup
+            </p>
           </div>
 
           <div className="ly-collage span-6 start-4" aria-label="SmartATS scoring views">
@@ -104,12 +115,27 @@ export function HeroSection({ onEnterApp }) {
                     <span className="mono" style={{ fontWeight: 500 }}>6 / 6</span>
                   </div>
                 </div>
-                <svg viewBox="0 0 360 32" style={{ width: '100%', height: '32px' }} aria-hidden="true">
-                  <rect x="0" y="6" width="144" height="12" rx="3" fill="#1f6b3a" />
-                  <rect x="148" y="6" width="90" height="12" rx="3" fill="#2b2b2b" />
-                  <rect x="242" y="6" width="72" height="12" rx="3" fill="#737373" />
-                  <rect x="318" y="6" width="42" height="12" rx="3" fill="#d4d4d4" />
+                <svg viewBox="0 0 360 20" style={{ width: '100%', height: '20px' }} aria-hidden="true">
+                  <rect x="0" y="4" width="144" height="10" rx="3" fill="#b8431e" />
+                  <rect x="148" y="4" width="90" height="10" rx="3" fill="#2b1b14" />
+                  <rect x="242" y="4" width="72" height="10" rx="3" fill="#9c254d" />
+                  <rect x="318" y="4" width="42" height="10" rx="3" fill="#9a6338" />
                 </svg>
+                <div
+                  className="mono"
+                  style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: '4px 12px',
+                    fontSize: '11px',
+                    color: 'var(--u-muted)',
+                  }}
+                >
+                  <span>Skills 40%</span>
+                  <span>Tenure 25%</span>
+                  <span>TF-IDF 20%</span>
+                  <span>Degree 15%</span>
+                </div>
               </div>
             </div>
 

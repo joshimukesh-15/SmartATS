@@ -172,8 +172,10 @@ export default function AnalyticsPage() {
                               bucket === '80-100%'
                                 ? 'bg-primary'
                                 : bucket === '60-79%'
-                                ? 'bg-tertiary'
-                                : 'bg-outline-variant'
+                                  ? 'bg-tertiary'
+                                  : bucket === '40-59%'
+                                    ? 'bg-warning'
+                                    : 'bg-outline-variant'
                             }`}
                           />
                         </div>
@@ -293,7 +295,7 @@ export default function AnalyticsPage() {
                       <div className="h-2.5 w-full rounded-full bg-surface-container overflow-hidden">
                         <div
                           style={{ width: `${item.percent}%` }}
-                          className="h-full bg-tertiary transition-[width] duration-500 motion-reduce:transition-none rounded-full"
+                          className="h-full bg-warning transition-[width] duration-500 motion-reduce:transition-none rounded-full"
                         />
                       </div>
                     </div>

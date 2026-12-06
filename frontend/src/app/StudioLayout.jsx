@@ -79,7 +79,7 @@ export default function StudioLayout() {
           leftIcon={<GitCompare className="w-4 h-4" strokeWidth={1.75} />}
           onClick={() => navigate('/studio/compare')}
         >
-          Compare finalists
+          Compare<span className="hidden sm:inline">&nbsp;finalists</span>
         </Button>
       );
     }
@@ -104,32 +104,35 @@ export default function StudioLayout() {
       <div className="flex-1 flex flex-col min-w-0">
         {/* M3 Top App Bar: shifts to container tone on scroll instead of shadow */}
         <header
-          className={`h-16 border-b px-6 sm:px-8 flex items-center justify-between sticky top-0 z-20 transition-colors motion-reduce:transition-none ${
+          className={`h-16 border-b px-4 sm:px-8 flex items-center justify-between gap-2 sticky top-0 z-20 transition-colors motion-reduce:transition-none ${
             isScrolled
               ? 'bg-surface-container border-outline-variant/70'
               : 'bg-surface border-outline-variant/40'
           }`}
         >
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-[13px] text-ink-muted select-none">
-            <Link to="/studio" className="hover:text-ink transition-colors font-medium">
+          <div className="flex items-center gap-2 text-[13px] text-ink-muted select-none min-w-0">
+            <Link to="/studio" className="hover:text-ink transition-colors font-medium shrink-0">
               Studio
             </Link>
-            <span className="text-ink-subtle">/</span>
-            <span className="text-ink font-semibold">{pageTitle}</span>
+            <span className="text-ink-subtle shrink-0">/</span>
+            <span className="text-ink font-semibold truncate">{pageTitle}</span>
           </div>
 
           {/* Right Actions: M3 Pill SearchBar + Contextual Action */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
               type="button"
               onClick={() => setCommandPaletteOpen(true)}
-              className="flex items-center gap-2.5 h-9 px-4 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-[13px] text-ink-muted hover:text-ink transition-colors cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-primary"
+              aria-label="Search screens and actions"
+              className="flex items-center justify-center gap-2.5 h-9 px-2.5 sm:px-4 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-[13px] text-ink-muted hover:text-ink transition-colors cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-primary"
               title="Search screens and actions (Ctrl+K)"
             >
-              <Search className="w-4 h-4 text-ink-muted" strokeWidth={1.75} />
-              <span className="hidden sm:inline">Search studio...</span>
-              <Kbd className="hidden sm:inline">Ctrl K</Kbd>
+              <Search className="w-4 h-4 text-ink-muted shrink-0" strokeWidth={1.75} />
+              <span className="hidden sm:inline-flex items-center gap-2">
+                <span>Search studio...</span>
+                <Kbd>Ctrl K</Kbd>
+              </span>
             </button>
 
             {renderPrimaryAction()}

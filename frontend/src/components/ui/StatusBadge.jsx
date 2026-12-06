@@ -29,9 +29,21 @@ export function StatusBadge({ status, size = 'sm', className = '' }) {
   } else if (isCompleted) {
     label = 'Completed';
     badgeStyle = 'bg-secondary-container text-on-secondary-container border border-transparent';
-  } else if (isFailed) {
-    label = 'Failed';
+  } else if (isFailed || upper === 'REJECTED') {
+    label = upper === 'REJECTED' ? 'Rejected' : 'Failed';
     badgeStyle = 'bg-error-container text-on-error-container border border-transparent';
+  } else if (upper === 'HIRED') {
+    label = 'Hired';
+    badgeStyle = 'bg-success-container text-on-success-container border border-transparent';
+  } else if (upper === 'OFFER') {
+    label = 'Offer';
+    badgeStyle = 'bg-warning-container text-on-warning-container border border-transparent';
+  } else if (upper === 'INTERVIEWING' || upper === 'INTERVIEW') {
+    label = 'Interviewing';
+    badgeStyle = 'bg-primary-container text-on-primary-container border border-transparent';
+  } else if (upper === 'REVIEWING') {
+    label = 'Reviewing';
+    badgeStyle = 'bg-tertiary-container text-on-tertiary-container border border-transparent';
   } else if (isDuplicate) {
     label = 'Duplicate';
     badgeStyle = 'bg-surface-container text-ink-muted border border-outline-variant/60';

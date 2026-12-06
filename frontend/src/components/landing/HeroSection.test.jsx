@@ -36,5 +36,11 @@ describe('HeroSection & interactive AppFrameSection', () => {
     const davidBtn = screen.getByRole('button', { name: /David Chen/i });
     fireEvent.click(davidBtn);
     expect(screen.getByRole('heading', { name: 'David Chen' })).toBeInTheDocument();
+
+    // Switch weight rubric preset -> titlebar formula & breakdown weights update dynamically
+    const seniorityBtn = screen.getByRole('button', { name: 'Seniority first' });
+    fireEvent.click(seniorityBtn);
+    expect(seniorityBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText(/25% Skills · 45% Exp/i)).toBeInTheDocument();
   });
 });

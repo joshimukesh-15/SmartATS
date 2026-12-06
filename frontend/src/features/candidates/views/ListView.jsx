@@ -8,7 +8,7 @@ import { useCandidateKeyboard } from '../hooks/useCandidateKeyboard';
 /**
  * Lightweight virtualizer windowing when list exceeds 100 rows.
  */
-function VirtualList({ items, renderItem, itemHeight = 64 }) {
+function VirtualList({ items, renderItem, itemHeight = 60 }) {
   const [scrollTop, setScrollTop] = useState(0);
   const containerHeight = 650;
   const totalHeight = items.length * itemHeight;
@@ -20,10 +20,10 @@ function VirtualList({ items, renderItem, itemHeight = 64 }) {
   return (
     <div
       onScroll={(e) => setScrollTop(e.currentTarget.scrollTop)}
-      className="relative overflow-y-auto max-h-[calc(100vh-96px)] pr-1"
+      className="relative overflow-y-auto max-h-[calc(100vh-140px)]"
     >
       <div style={{ height: `${totalHeight}px`, position: 'relative' }}>
-        <div style={{ transform: `translateY(${offsetY}px)` }} className="flex flex-col gap-2">
+        <div style={{ transform: `translateY(${offsetY}px)` }} className="divide-y divide-outline-variant/40">
           {visibleItems.map((item, i) => renderItem(item, startIndex + i))}
         </div>
       </div>
@@ -37,6 +37,7 @@ export default function ListView({
   selection,
   workflow,
   computeBreakdownFn,
+  onResetFilters,
 }) {
   const [searchParams] = useSearchParams();
   const hasUrlSelection = Boolean(
@@ -116,29 +117,34 @@ export default function ListView({
   };
 
   return (
-    <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
-      {/* Candidate List Column: sticky only from lg up */}
+    <div className="rounded-[16px] border border-outline-variant/70 bg-surface-container-lowest overflow-hidden grid grid-cols-1 lg:grid-cols-[340px_minmax(0,1fr)] items-stretch">
+      {/* Unified Left Candidate Rail */}
       <aside
-        className={`flex flex-col gap-2 pr-1 lg:sticky lg:top-20 lg:max-h-[calc(100vh-96px)] ${
-          candidates.length > 100 ? '' : 'lg:overflow-y-auto'
-        } ${hasUrlSelection ? 'hidden lg:flex' : 'flex'}`}
+        className={`flex flex-col border-outline-variant/60 lg:border-r bg-surface-container-low/40 lg:sticky lg:top-16 lg:max-h-[calc(100vh-96px)] ${
+          hasUrlSelection ? 'hidden lg:flex' : 'flex'
+        }`}
         aria-label="Candidates"
       >
-        <div className="flex items-center justify-between px-1 pb-1">
-          <h2 className="text-[13px] font-semibold text-ink">Candidate list</h2>
+        <div className="flex items-center justify-between border-b border-outline-variant/60 px-4 py-2.5 bg-surface-container-low/70 shrink-0">
+          <div className="flex items-center gap-2">
+            <h2 className="text-[13px] font-semibold tracking-tight text-ink">Candidate list</h2>
+            <span className="hidden sm:inline font-mono text-[11px] text-ink-subtle" title="Press J for next, K for previous">
+              J/K
+            </span>
+          </div>
           {count > 0 && (
             <div className="flex items-center gap-2">
-              <span className="text-[13px] tabular-nums text-ink-muted">
+              <span className="text-[12px] font-medium tabular-nums text-ink-muted">
                 {currentIndex + 1} of {count}
               </span>
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-0.5 rounded-[8px] border border-outline-variant/60 bg-surface-container-lowest p-0.5">
                 <button
                   type="button"
                   onClick={handlePrev}
                   disabled={currentIndex <= 0}
                   aria-label="Previous candidate (K)"
                   title="Previous candidate (K)"
-                  className="rounded-[6px] border border-line bg-surface p-1 text-ink transition-colors hover:bg-surface-alt disabled:opacity-30 cursor-pointer"
+                  className="rounded-[6px] p-1 text-ink-muted transition-colors hover:bg-surface-container hover:text-ink disabled:opacity-30 cursor-pointer"
                 >
                   <ChevronUp className="h-3.5 w-3.5" />
                 </button>
@@ -148,7 +154,7 @@ export default function ListView({
                   disabled={currentIndex >= count - 1}
                   aria-label="Next candidate (J)"
                   title="Next candidate (J)"
-                  className="rounded-[6px] border border-line bg-surface p-1 text-ink transition-colors hover:bg-surface-alt disabled:opacity-30 cursor-pointer"
+                  className="rounded-[6px] p-1 text-ink-muted transition-colors hover:bg-surface-container hover:text-ink disabled:opacity-30 cursor-pointer"
                 >
                   <ChevronDown className="h-3.5 w-3.5" />
                 </button>
@@ -157,28 +163,46 @@ export default function ListView({
           )}
         </div>
 
-        {candidates.length > 100 ? (
-          <VirtualList
-            items={candidates}
-            renderItem={renderCandidateRow}
-            itemHeight={64}
-          />
-        ) : (
-          candidates.map((item, index) => renderCandidateRow(item, index))
-        )}
+        <div className={`divide-y divide-outline-variant/40 ${candidates.length > 100 ? '' : 'overflow-y-auto'}`}>
+          {candidates.length > 100 ? (
+            <VirtualList
+              items={candidates}
+              renderItem={renderCandidateRow}
+              itemHeight={60}
+            />
+          ) : candidates.length === 0 ? (
+            <div className="px-4 py-10 text-center space-y-3">
+              <p className="text-[13px] text-ink-muted">No candidates match the current filters.</p>
+              {onResetFilters && (
+                <button
+                  type="button"
+                  onClick={onResetFilters}
+                  className="inline-flex items-center justify-center rounded-full border border-outline bg-surface-container-lowest px-3.5 py-1.5 text-[12px] font-semibold text-primary hover:bg-surface-container cursor-pointer focus-visible:outline-2 focus-visible:outline-primary"
+                >
+                  Clear all filters
+                </button>
+              )}
+            </div>
+          ) : (
+            candidates.map((item, index) => renderCandidateRow(item, index))
+          )}
+        </div>
       </aside>
 
-      {/* Profile Column: below lg, visible only when a candidate is selected in URL */}
-      <div className={`min-w-0 ${hasUrlSelection ? 'block' : 'hidden lg:block'}`}>
-        {/* Back to list button visible below lg */}
-        <button
-          type="button"
-          onClick={() => selection?.setSelectedCandidateId?.(null)}
-          className="mb-4 inline-flex items-center gap-1.5 rounded-[8px] border border-line bg-surface px-3 py-1.5 text-[13px] font-medium text-ink-muted hover:text-ink hover:bg-surface-alt transition-colors lg:hidden cursor-pointer"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          <span>Back to list</span>
-        </button>
+      {/* Right Executive Dossier Pane */}
+      <div className={`min-w-0 bg-surface-container-lowest ${hasUrlSelection ? 'block' : 'hidden lg:block'}`}>
+        {hasUrlSelection && (
+          <div className="border-b border-outline-variant/60 px-4 py-2.5 lg:hidden">
+            <button
+              type="button"
+              onClick={() => selection?.setSelectedCandidateId?.(null)}
+              className="inline-flex items-center gap-1.5 rounded-full bg-surface-container px-3 py-1.5 text-[13px] font-medium text-ink hover:bg-surface-container-high transition-colors cursor-pointer"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              <span>Back to list</span>
+            </button>
+          </div>
+        )}
 
         {candidate && breakdown ? (
           <ProfilePanel
@@ -191,8 +215,8 @@ export default function ListView({
             workflow={workflow}
           />
         ) : (
-          <div className="flex min-h-[300px] items-center justify-center rounded-[14px] border border-dashed border-line bg-surface p-8 text-[13px] text-ink-muted">
-            Select a candidate to review their profile.
+          <div className="flex min-h-[420px] items-center justify-center p-8 text-[14px] text-ink-muted">
+            Select a candidate from the queue to inspect their evaluation.
           </div>
         )}
       </div>

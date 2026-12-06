@@ -43,7 +43,7 @@ export default function ScoreHistogram({ histogramBuckets, totalEvaluated, maxBu
                           ? 'bg-primary'
                           : bucket.tone === 'mid'
                             ? 'bg-tertiary'
-                            : 'bg-outline-variant'
+                            : 'bg-warning'
                       }`}
                       title={`${bucket.label}: ${bucket.count} candidate(s)`}
                     />
@@ -68,7 +68,7 @@ export default function ScoreHistogram({ histogramBuckets, totalEvaluated, maxBu
               <span>60%–79% Moderate</span>
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-[3px] bg-outline-variant" />
+              <span className="w-2.5 h-2.5 rounded-[3px] bg-warning" />
               <span>&lt;60% Review</span>
             </span>
           </div>

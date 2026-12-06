@@ -68,13 +68,13 @@ export function ComparisonBandSection() {
                 <th scope="col" style={{ padding: '12px', fontWeight: 500, color: 'var(--muted)' }}>
                   Opaque prompt scorer
                 </th>
-                <th scope="col" style={{ padding: '12px 0 14px 12px', fontWeight: 600, color: 'var(--ink)' }}>
+                <th scope="col" className="smartats-col-win" style={{ padding: '12px 14px 14px', fontWeight: 600, color: 'var(--ink)', borderRadius: '10px 10px 0 0' }}>
                   SmartATS
                 </th>
               </tr>
             </thead>
             <tbody>
-              {ROWS.map((row) => (
+              {ROWS.map((row, idx) => (
                 <tr key={row.criterion} style={{ borderTop: '1px solid var(--line)' }}>
                   <th scope="row" style={{ padding: '16px 12px 16px 0', fontWeight: 500 }}>
                     {row.criterion}
@@ -85,9 +85,18 @@ export function ComparisonBandSection() {
                   <td data-col="Opaque prompt scorer" style={{ padding: '16px 12px', color: 'var(--muted)' }}>
                     {row.llm}
                   </td>
-                  <td data-col="SmartATS" style={{ padding: '16px 0 16px 12px', color: 'var(--ink)', fontWeight: 500 }}>
+                  <td
+                    data-col="SmartATS"
+                    className="smartats-col-win"
+                    style={{
+                      padding: '16px 14px',
+                      color: 'var(--ink)',
+                      fontWeight: 500,
+                      borderRadius: idx === ROWS.length - 1 ? '0 0 10px 10px' : undefined,
+                    }}
+                  >
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ flexShrink: 0, color: '#52a670' }}>
+                      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ flexShrink: 0, color: '#f08056' }}>
                         <path d="m3.5 8.5 2.8 2.8 6.2-6.4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                       <span>{row.smartats}</span>

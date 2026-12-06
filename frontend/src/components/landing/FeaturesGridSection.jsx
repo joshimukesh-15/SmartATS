@@ -16,7 +16,12 @@ export function FeaturesGridSection() {
             <p>
               Runs PyMuPDF, python-docx, and Tesseract OCR while flagging SHA-256 duplicates on upload.
             </p>
-            <div className="panel" data-fx="gradient-mesh" style={{ '--p-h': '300px' }}>
+            <div
+              className="panel"
+              data-fx="gradient-mesh"
+              data-fx-palette='{"bg":"#ebd8c5","surface":"#f6ebe0","ink":"#241812","muted":"#664e41","accent":"#c44f29"}'
+              style={{ '--p-h': '300px', '--ground-bg': '#ebd8c5', '--ground-surface': '#f6ebe0', '--ground-accent': '#c44f29' }}
+            >
               <div className="stage stage--fade-br" style={{ '--fade-h': '32px' }}>
                 <div
                   className="at-corner wide"
@@ -166,7 +171,15 @@ export function FeaturesGridSection() {
             <p>
               Tune skills, text, tenure, and degree weights per role without re-uploading a single file.
             </p>
-            <div className="panel" style={{ '--p-h': '300px' }}>
+            <div
+              className="panel"
+              style={{
+                '--p-h': '300px',
+                '--ground-bg': '#eeddd5',
+                '--ground-surface': '#f9eff2',
+                '--ground-accent': '#9c254d',
+              }}
+            >
               <div className="stage stage--fade-b" style={{ '--fade-h': '28px' }}>
                 <div className="at-right" style={{ '--ax': '28px', '--ay': '24px', '--ay-sm': '20px' }}>
                   <div className="ui ui-panel ui-toggles" data-ui="toggles">

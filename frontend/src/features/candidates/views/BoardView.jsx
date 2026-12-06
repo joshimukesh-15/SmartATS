@@ -6,12 +6,12 @@ import ProfilePanel from '../components/ProfilePanel';
 import { computeBreakdown } from '../../../lib/score';
 
 const STAGE_DOT_MAP = {
-  New: 'bg-ink-muted',
-  Reviewing: 'bg-ink/25 border border-line',
-  Interviewing: 'bg-ink/65',
-  Offer: 'bg-primary',
-  Hired: 'bg-emerald-600',
-  Rejected: 'bg-rose-500',
+  New: 'bg-ink-subtle',
+  Reviewing: 'bg-tertiary',
+  Interviewing: 'bg-primary',
+  Offer: 'bg-warning',
+  Hired: 'bg-success',
+  Rejected: 'bg-error',
 };
 
 export default function BoardView({
@@ -69,7 +69,7 @@ export default function BoardView({
             </span>
           </div>
           <p className="text-[13px] text-ink-muted">
-            Drag or review candidates across hiring stages for {activeJob?.title || 'selected role'}.
+            Inspect and move candidates across hiring stages for {activeJob?.title || 'selected role'}.
           </p>
         </div>
       </div>

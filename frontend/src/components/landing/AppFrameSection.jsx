@@ -38,9 +38,18 @@ const CANDIDATES = [
 
 const AVAILABLE_SKILLS = ['Python', 'FastAPI', 'PostgreSQL', 'React', 'Docker', 'SQL'];
 
+const WEIGHT_PRESETS = [
+  { id: 'balanced', label: 'Balanced rubric', skills: 0.4, exp: 0.25, text: 0.2, edu: 0.15 },
+  { id: 'skills', label: 'Skills first', skills: 0.55, exp: 0.2, text: 0.15, edu: 0.1 },
+  { id: 'seniority', label: 'Seniority first', skills: 0.25, exp: 0.45, text: 0.15, edu: 0.15 },
+];
+
 export function AppFrameSection() {
   const [requiredSkills, setRequiredSkills] = useState(['Python', 'FastAPI', 'PostgreSQL', 'Docker']);
+  const [presetId, setPresetId] = useState('balanced');
   const [selectedId, setSelectedId] = useState('hm-01');
+
+  const weights = WEIGHT_PRESETS.find((p) => p.id === presetId) || WEIGHT_PRESETS[0];
 
   const toggleSkill = (skill) => {
     setRequiredSkills((prev) => {
@@ -57,10 +66,10 @@ export function AppFrameSection() {
       const missing = requiredSkills.filter((s) => !candidate.skills.includes(s));
       const skillCoveragePct = (matched.length / requiredSkills.length) * 100;
 
-      const skillsPts = skillCoveragePct * 0.4;
-      const textPts = candidate.textPct * 0.2;
-      const expPts = candidate.experiencePct * 0.25;
-      const eduPts = candidate.educationPct * 0.15;
+      const skillsPts = skillCoveragePct * weights.skills;
+      const textPts = candidate.textPct * weights.text;
+      const expPts = candidate.experiencePct * weights.exp;
+      const eduPts = candidate.educationPct * weights.edu;
       const total = Math.round(skillsPts + textPts + expPts + eduPts);
 
       return {
@@ -75,7 +84,7 @@ export function AppFrameSection() {
         total,
       };
     }).sort((a, b) => b.total - a.total);
-  }, [requiredSkills]);
+  }, [requiredSkills, weights]);
 
   const active = ranked.find((c) => c.id === selectedId) || ranked[0];
 
@@ -85,7 +94,7 @@ export function AppFrameSection() {
         <div className="section-head">
           <h2 id="workspace-h">Open weights drive every resume rank</h2>
           <p className="measure">
-            Toggle required job skills to watch four weighted pillars update match scores on screen.
+            Toggle required job skills and pillar presets to watch ranked scores recalculate on screen.
           </p>
         </div>
 
@@ -105,49 +114,63 @@ export function AppFrameSection() {
               </span>
               <span className="ui-spacer" />
               <span className="mono smartats-win-meta" style={{ fontSize: '13px', color: 'var(--u-muted)' }}>
-                40% Skills · 25% Exp · 20% Text · 15% Edu
+                {Math.round(weights.skills * 100)}% Skills · {Math.round(weights.exp * 100)}% Exp ·{' '}
+                {Math.round(weights.text * 100)}% Text · {Math.round(weights.edu * 100)}% Edu
               </span>
             </div>
 
-            {/* Interactive Skill Requirements Filter */}
+            {/* Interactive Skill Requirements & Weight Preset Filter */}
             <div
               style={{
                 display: 'flex',
                 flexWrap: 'wrap',
                 alignItems: 'center',
-                gap: '8px',
+                justifyContent: 'space-between',
+                gap: '10px 16px',
                 padding: '12px 16px',
                 borderBottom: '1px solid var(--line)',
                 background: 'var(--p-bg)',
               }}
             >
-              <span style={{ fontSize: '13px', fontWeight: 500, color: 'var(--u-muted)', marginRight: '4px' }}>
-                Required skills:
-              </span>
-              {AVAILABLE_SKILLS.map((skill) => {
-                const activeSkill = requiredSkills.includes(skill);
-                return (
-                  <button
-                    key={skill}
-                    type="button"
-                    onClick={() => toggleSkill(skill)}
-                    aria-pressed={activeSkill}
-                    style={{
-                      height: '30px',
-                      padding: '0 12px',
-                      borderRadius: '999px',
-                      border: `1px solid ${activeSkill ? 'var(--accent)' : 'var(--line)'}`,
-                      background: activeSkill ? 'var(--accent)' : 'var(--surface)',
-                      color: activeSkill ? 'var(--accent-ink)' : 'var(--ink)',
-                      fontSize: '13px',
-                      fontWeight: 500,
-                      cursor: 'pointer',
-                    }}
-                  >
-                    {skill}
-                  </button>
-                );
-              })}
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' }}>
+                <span style={{ fontSize: '13px', fontWeight: 500, color: 'var(--u-muted)', marginRight: '2px' }}>
+                  Required skills:
+                </span>
+                {AVAILABLE_SKILLS.map((skill) => {
+                  const activeSkill = requiredSkills.includes(skill);
+                  return (
+                    <button
+                      key={skill}
+                      type="button"
+                      className={`smartats-chip${activeSkill ? ' is-active' : ''}`}
+                      onClick={() => toggleSkill(skill)}
+                      aria-pressed={activeSkill}
+                    >
+                      {skill}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px' }}>
+                <span style={{ fontSize: '13px', fontWeight: 500, color: 'var(--u-muted)', marginRight: '2px' }}>
+                  Rubric:
+                </span>
+                {WEIGHT_PRESETS.map((preset) => {
+                  const isCurrent = preset.id === presetId;
+                  return (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      className={`smartats-preset-btn${isCurrent ? ' is-active' : ''}`}
+                      onClick={() => setPresetId(preset.id)}
+                      aria-pressed={isCurrent}
+                    >
+                      {preset.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             {/* Split Workspace Body */}
@@ -178,21 +201,11 @@ export function AppFrameSection() {
                       <li key={item.id} style={{ borderBottom: '1px solid var(--line)' }}>
                         <button
                           type="button"
+                          className={`smartats-cand-row${isSelected ? ' is-selected' : ''}`}
                           onClick={() => setSelectedId(item.id)}
-                          style={{
-                            width: '100%',
-                            display: 'grid',
-                            gridTemplateColumns: '32px minmax(0, 1fr) 60px 56px',
-                            gap: '10px',
-                            alignItems: 'center',
-                            padding: '12px 8px',
-                            border: 0,
-                            background: isSelected ? 'color-mix(in oklab, var(--accent) 8%, transparent)' : 'transparent',
-                            textAlign: 'left',
-                            cursor: 'pointer',
-                          }}
+                          aria-pressed={isSelected}
                         >
-                          <span className="mono" style={{ fontSize: '13px', color: idx === 0 ? 'var(--accent)' : 'var(--u-muted)' }}>
+                          <span className="mono" style={{ fontSize: '13px', color: idx === 0 ? 'var(--accent)' : 'var(--u-muted)', fontWeight: idx === 0 ? 600 : 400 }}>
                             #{idx + 1}
                           </span>
                           <span style={{ minWidth: 0 }}>
@@ -228,7 +241,7 @@ export function AppFrameSection() {
                   </span>
                 </div>
 
-                {/* Single Stacked Bar */}
+                {/* Single Multi-Hue Warm Stacked Bar */}
                 <div
                   style={{
                     height: '8px',
@@ -239,10 +252,10 @@ export function AppFrameSection() {
                     gap: '1px',
                   }}
                 >
-                  <span style={{ width: `${active.skillsPts}%`, background: 'var(--accent)' }} />
-                  <span style={{ width: `${active.expPts}%`, background: 'color-mix(in oklab, var(--ink) 80%, transparent)' }} />
-                  <span style={{ width: `${active.textPts}%`, background: 'color-mix(in oklab, var(--ink) 45%, transparent)' }} />
-                  <span style={{ width: `${active.eduPts}%`, background: 'color-mix(in oklab, var(--ink) 18%, transparent)' }} />
+                  <span className="smartats-bar-seg" style={{ width: `${active.skillsPts}%`, background: '#b8431e' }} />
+                  <span className="smartats-bar-seg" style={{ width: `${active.expPts}%`, background: '#2b1b14' }} />
+                  <span className="smartats-bar-seg" style={{ width: `${active.textPts}%`, background: '#9c254d' }} />
+                  <span className="smartats-bar-seg" style={{ width: `${active.eduPts}%`, background: '#9a6338' }} />
                 </div>
 
                 <dl
@@ -254,13 +267,25 @@ export function AppFrameSection() {
                     fontSize: '14px',
                   }}
                 >
-                  <dt style={{ color: 'var(--u-muted)' }}>Skills coverage (40%)</dt>
+                  <dt style={{ color: 'var(--u-muted)', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                    <i className="smartats-legend-dot" style={{ background: '#b8431e' }} aria-hidden="true" />
+                    Skills coverage ({Math.round(weights.skills * 100)}%)
+                  </dt>
                   <dd className="mono" style={{ margin: 0 }}>{active.skillsPts.toFixed(1)} pts</dd>
-                  <dt style={{ color: 'var(--u-muted)' }}>Experience tenure (25%)</dt>
+                  <dt style={{ color: 'var(--u-muted)', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                    <i className="smartats-legend-dot" style={{ background: '#2b1b14' }} aria-hidden="true" />
+                    Experience tenure ({Math.round(weights.exp * 100)}%)
+                  </dt>
                   <dd className="mono" style={{ margin: 0 }}>{active.expPts.toFixed(1)} pts</dd>
-                  <dt style={{ color: 'var(--u-muted)' }}>TF-IDF lexical match (20%)</dt>
+                  <dt style={{ color: 'var(--u-muted)', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                    <i className="smartats-legend-dot" style={{ background: '#9c254d' }} aria-hidden="true" />
+                    TF-IDF lexical match ({Math.round(weights.text * 100)}%)
+                  </dt>
                   <dd className="mono" style={{ margin: 0 }}>{active.textPts.toFixed(1)} pts</dd>
-                  <dt style={{ color: 'var(--u-muted)' }}>Education tier (15%)</dt>
+                  <dt style={{ color: 'var(--u-muted)', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                    <i className="smartats-legend-dot" style={{ background: '#9a6338' }} aria-hidden="true" />
+                    Education tier ({Math.round(weights.edu * 100)}%)
+                  </dt>
                   <dd className="mono" style={{ margin: 0 }}>{active.eduPts.toFixed(1)} pts</dd>
                 </dl>
 

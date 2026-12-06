@@ -3,53 +3,66 @@
 @source not "./features/landing";
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* SmartATS Studio Design System — Material 3 Tonal Palette (Seed: Pine Green #1f6b3a) */
+/* SmartATS Studio Design System — Warm Linen & Dual Accents (Terracotta Copper + Rich Burgundy Claret + Espresso) */
 :root {
-  /* M3 Color Roles (Light) */
-  --primary: #1f6b3a;
-  --primary-hover: #18582f;
+  /* Primary Brand Action — Warm Terracotta Copper */
+  --primary: #b8431e;
+  --primary-hover: #9a3515;
   --on-primary: #ffffff;
   --primary-ink: #ffffff;
-  --primary-container: #b5f0c0;
-  --on-primary-container: #00210d;
+  --primary-container: #fde8df;
+  --on-primary-container: #591d0b;
 
-  --secondary-container: #dce6dd;
-  --on-secondary-container: #151f18;
+  /* Tonal Selection & Secondary Navigation Pill */
+  --secondary-container: #f5e6dc;
+  --on-secondary-container: #2e1910;
 
-  --tertiary: #39656c;
-  --tertiary-container: #bdebf3;
-  --on-tertiary-container: #001f24;
+  /* Second Chromatic Accent (Burgundy Claret) + Espresso Finalized Status + Warm Bronze */
+  --success: #2b1b14;
+  --on-success: #fcf8f3;
+  --success-container: #fde8df;
+  --on-success-container: #591d0b;
 
-  --surface: #f7faf6;
-  --canvas: #f7faf6;
-  --surface-container-lowest: #ffffff;
-  --surface-container-low: #f1f5f0;
-  --surface-container: #ebefe9;
-  --surface-alt: #ebefe9;
-  --surface-container-high: #e5eae4;
-  --surface-container-highest: #dfe4de;
+  --tertiary: #9c254d;
+  --tertiary-container: #fae8ee;
+  --on-tertiary-container: #5c1029;
 
-  --ink: #181d18;
-  --ink-muted: #414941;
-  --ink-subtle: #596159;
+  --warning: #9a6338;
+  --warning-container: #f6e7d8;
+  --on-warning-container: #4d2a11;
 
-  --outline: #717971;
-  --outline-variant: #c1c9bf;
-  --line: #c1c9bf;
-  --line-subtle: #dce3da;
+  /* Warm Alabaster Linen & Sand Surface Hierarchy */
+  --surface: #fcf8f3;
+  --canvas: #fcf8f3;
+  --surface-container-lowest: #fffdfb;
+  --surface-container-low: #f7efe6;
+  --surface-container: #efe3d5;
+  --surface-alt: #efe3d5;
+  --surface-container-high: #e7d7c6;
+  --surface-container-highest: #dccab6;
 
-  --error: #ba1a1a;
+  /* Warm Espresso Ink & Hairlines */
+  --ink: #1e1612;
+  --ink-muted: #5e4c41;
+  --ink-subtle: #786356;
+
+  --outline: #7c675a;
+  --outline-variant: #dccab8;
+  --line: #dccab8;
+  --line-subtle: #ede1d4;
+
+  --error: #c81e1e;
   --on-error: #ffffff;
-  --error-container: #ffdad6;
-  --on-error-container: #410002;
+  --error-container: #fde8e8;
+  --on-error-container: #771d1d;
 
   /* Compatibility Semantic Tokens */
-  --champagne: #1f6b3a;
-  --champagne-soft: #dce6dd;
-  --positive: #1f6b3a;
-  --negative: #ba1a1a;
-  --danger: #ba1a1a;
-  --danger-hover: #93000a;
+  --champagne: #b8431e;
+  --champagne-soft: #fde8df;
+  --positive: #b8431e;
+  --negative: #c81e1e;
+  --danger: #c81e1e;
+  --danger-hover: #9b1c1c;
 
   /* M3 Shape Scale */
   --radius-xs: 4px;
@@ -61,67 +74,77 @@
   --font-sans: "Mona Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  /* Floating Overlay Elevation Only (Panels use tonal surfaceContainer roles) */
-  --shadow-xs: 0 1px 2px rgba(0, 33, 13, 0.05);
-  --shadow-sm: 0 2px 6px rgba(0, 33, 13, 0.08), 0 1px 2px rgba(0, 33, 13, 0.04);
-  --shadow-md: 0 6px 16px rgba(0, 33, 13, 0.12), 0 2px 6px rgba(0, 33, 13, 0.06);
+  /* Floating Overlay Elevation Only */
+  --shadow-xs: 0 1px 2px rgba(43, 27, 20, 0.05);
+  --shadow-sm: 0 2px 6px rgba(43, 27, 20, 0.08), 0 1px 2px rgba(43, 27, 20, 0.04);
+  --shadow-md: 0 6px 16px rgba(43, 27, 20, 0.12), 0 2px 6px rgba(43, 27, 20, 0.06);
 
-  --studio-shell-bg: #f7faf6;
-  --studio-rail-bg: #f1f5f0;
+  --studio-shell-bg: #fcf8f3;
+  --studio-rail-bg: #f7efe6;
 }
 
 .dark {
-  /* M3 Color Roles (Dark) */
-  --primary: #99d3a5;
-  --primary-hover: #ade0b7;
-  --on-primary: #00391b;
-  --primary-ink: #00391b;
-  --primary-container: #00522a;
-  --on-primary-container: #b5f0c0;
+  /* Dark Mode — Deep Roasted Espresso & Glowing Copper + Rose-Claret */
+  --primary: #f08056;
+  --primary-hover: #f59b78;
+  --on-primary: #210a03;
+  --primary-ink: #210a03;
+  --primary-container: #63220d;
+  --on-primary-container: #ffe4d9;
 
-  --secondary-container: #394b3e;
-  --on-secondary-container: #d3e7d6;
+  --secondary-container: #382820;
+  --on-secondary-container: #f7ece4;
 
-  --tertiary: #a1ced6;
-  --tertiary-container: #204d54;
-  --on-tertiary-container: #bdebf3;
+  --success: #f7efe6;
+  --on-success: #1b120d;
+  --success-container: #63220d;
+  --on-success-container: #ffe4d9;
 
-  --surface: #111411;
-  --canvas: #111411;
-  --surface-container-lowest: #0b0f0c;
-  --surface-container-low: #181d18;
-  --surface-container: #1c211c;
-  --surface-alt: #1c211c;
-  --surface-container-high: #272b27;
-  --surface-container-highest: #313631;
+  --tertiary: #eb6b93;
+  --tertiary-container: #5c1932;
+  --on-tertiary-container: #ffe0ea;
 
-  --ink: #e1e3de;
-  --ink-muted: #c1c9bf;
-  --ink-subtle: #8b938a;
+  --warning: #d49b6a;
+  --warning-container: #4a2c16;
+  --on-warning-container: #f8e5d3;
 
-  --outline: #8b938a;
-  --outline-variant: #414941;
-  --line: #414941;
-  --line-subtle: #2b322b;
+  /* Deep Espresso Dark Surfaces */
+  --surface: #140f0c;
+  --canvas: #140f0c;
+  --surface-container-lowest: #0c0907;
+  --surface-container-low: #1c1511;
+  --surface-container: #261d17;
+  --surface-alt: #261d17;
+  --surface-container-high: #31261f;
+  --surface-container-highest: #3d3027;
 
-  --error: #ffb4ab;
-  --on-error: #690005;
-  --error-container: #93000a;
-  --on-error-container: #ffdad6;
+  --ink: #f7efe6;
+  --ink-muted: #c8b6a8;
+  --ink-subtle: #968375;
 
-  --champagne: #99d3a5;
-  --champagne-soft: #394b3e;
-  --positive: #99d3a5;
-  --negative: #ffb4ab;
-  --danger: #ffb4ab;
-  --danger-hover: #ff897d;
+  --outline: #8f7b6d;
+  --outline-variant: #42342b;
+  --line: #42342b;
+  --line-subtle: #2e241d;
 
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.32);
-  --shadow-sm: 0 3px 10px rgba(0, 0, 0, 0.42);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.56);
+  --error: #f98080;
+  --on-error: #450a0a;
+  --error-container: #771d1d;
+  --on-error-container: #fde8e8;
 
-  --studio-shell-bg: #111411;
-  --studio-rail-bg: #181d18;
+  --champagne: #f08056;
+  --champagne-soft: #63220d;
+  --positive: #f08056;
+  --negative: #f98080;
+  --danger: #f98080;
+  --danger-hover: #fca5a5;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.42);
+  --shadow-sm: 0 3px 10px rgba(0, 0, 0, 0.52);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.68);
+
+  --studio-shell-bg: #140f0c;
+  --studio-rail-bg: #1c1511;
 }
 
 @theme {
@@ -148,9 +171,16 @@
   --color-on-primary-container: var(--on-primary-container);
   --color-secondary-container: var(--secondary-container);
   --color-on-secondary-container: var(--on-secondary-container);
+  --color-success: var(--success);
+  --color-on-success: var(--on-success);
+  --color-success-container: var(--success-container);
+  --color-on-success-container: var(--on-success-container);
   --color-tertiary: var(--tertiary);
   --color-tertiary-container: var(--tertiary-container);
   --color-on-tertiary-container: var(--on-tertiary-container);
+  --color-warning: var(--warning);
+  --color-warning-container: var(--warning-container);
+  --color-on-warning-container: var(--on-warning-container);
   --color-error: var(--error);
   --color-on-error: var(--on-error);
   --color-error-container: var(--error-container);
@@ -161,7 +191,7 @@
   --color-negative: var(--negative);
   --color-danger: var(--danger);
   --color-danger-hover: var(--danger-hover);
-  --color-navy: #0a0a0a;
+  --color-navy: #181715;
 
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
@@ -257,6 +287,123 @@ footer [class*="start-"] {
   overflow-x: auto;
 }
 
+/* Landing page typography balance and tactile micro-interactions */
+main#top h1,
+main#top h2,
+main#top h3 {
+  text-wrap: balance;
+}
+
+main#top p {
+  text-wrap: pretty;
+}
+
+.smartats-chip,
+.smartats-preset-btn {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.smartats-preset-btn {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+  color: var(--u-muted);
+}
+
+.smartats-chip:hover,
+.smartats-preset-btn:hover {
+  border-color: var(--accent);
+  background: color-mix(in oklab, var(--accent) 6%, var(--surface));
+  color: var(--ink);
+}
+
+.smartats-chip:active,
+.smartats-preset-btn:active {
+  transform: scale(0.97);
+}
+
+.smartats-chip.is-active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.smartats-preset-btn.is-active {
+  border-color: var(--tertiary);
+  background: var(--tertiary-container);
+  color: var(--tertiary);
+  font-weight: 600;
+}
+
+.smartats-cand-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 60px 56px;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 8px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.smartats-cand-row:hover {
+  background: color-mix(in oklab, var(--accent) 5%, transparent);
+}
+
+.smartats-cand-row.is-selected {
+  background: color-mix(in oklab, var(--accent) 9%, transparent);
+}
+
+.smartats-chip:focus-visible,
+.smartats-preset-btn:focus-visible,
+.smartats-cand-row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.smartats-bar-seg {
+  height: 100%;
+  transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.smartats-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.smartats-col-win {
+  background: color-mix(in oklab, var(--accent) 12%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smartats-chip,
+  .smartats-preset-btn,
+  .smartats-cand-row,
+  .smartats-bar-seg {
+    transition: none;
+  }
+  .smartats-chip:active,
+  .smartats-preset-btn:active {
+    transform: none;
+  }
+}
+
 @media (max-width: 767px) {
   .smartats-workspace-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -320,10 +467,10 @@ footer [class*="start-"] {
   background: var(--primary);
 }
 
-/* M3 Primary Container highlight for #1 ranked finalist */
+/* Success Container highlight for #1 ranked finalist */
 .rank-1-pill {
-  background-color: var(--primary-container);
-  color: var(--on-primary-container);
+  background-color: var(--success-container);
+  color: var(--on-success-container);
 }
 
 @keyframes fadeIn {

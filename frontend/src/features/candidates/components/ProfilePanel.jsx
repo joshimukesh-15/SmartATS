@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Check, Minus } from 'lucide-react';
 import ProfileHeader from './ProfileHeader';
 import PipelineStepper from './PipelineStepper';
 import ScoreCard from './ScoreCard';
@@ -79,29 +80,29 @@ export default function ProfilePanel({
       weight: Math.round((breakdown.weightText || 0.2) * 100),
       match: Number(breakdown.textMatchPercent || 0),
       points: Number(breakdown.textMatchPoints || 0),
-      dotClass: 'bg-ink/45',
-      barClass: 'bg-ink/45',
+      dotClass: 'bg-tertiary',
+      barClass: 'bg-tertiary',
     },
     {
       name: 'Experience',
       weight: Math.round((breakdown.weightExperience || 0.25) * 100),
       match: Number(breakdown.experiencePercent || 0),
       points: Number(breakdown.experiencePoints || 0),
-      dotClass: 'bg-ink/80',
-      barClass: 'bg-ink/80',
+      dotClass: 'bg-ink',
+      barClass: 'bg-ink',
     },
     {
       name: 'Education',
       weight: Math.round((breakdown.weightEducation || 0.15) * 100),
       match: Number(breakdown.educationPercent || 0),
       points: Number(breakdown.educationPoints || 0),
-      dotClass: 'bg-ink/20 border border-line',
-      barClass: 'bg-ink/20',
+      dotClass: 'bg-warning',
+      barClass: 'bg-warning',
     },
   ];
 
   return (
-    <section className="flex min-w-0 flex-col gap-5" aria-live="polite" aria-label={`${name} candidate profile`}>
+    <section className="flex min-w-0 flex-col" aria-live="polite" aria-label={`${name} candidate profile`}>
       <ProfileHeader
         candidate={candidate}
         name={name}
@@ -118,7 +119,7 @@ export default function ProfilePanel({
         workflow={effectiveWorkflow}
       />
 
-      <div className="-mb-1 mt-1 flex gap-1 border-b border-line" role="tablist" aria-label="Dossier tabs">
+      <div className="flex gap-1 border-b border-outline-variant/60 px-5 sm:px-6 bg-surface-container-lowest" role="tablist" aria-label="Dossier tabs">
         {['Evaluation', 'Skills', 'Activity'].map((tabName, idx, arr) => {
           const isSel = tab.toLowerCase() === tabName.toLowerCase();
           return (
@@ -147,9 +148,9 @@ export default function ProfilePanel({
                 }
               }}
               onClick={() => setTab(tabName.toLowerCase())}
-              className={`-mb-px cursor-pointer border-b-2 px-3.5 py-2.5 text-[14px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-primary ${
+              className={`-mb-px cursor-pointer border-b-2 px-3.5 py-2.5 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-primary ${
                 isSel
-                  ? 'border-primary text-ink'
+                  ? 'border-primary text-ink font-semibold'
                   : 'border-transparent text-ink-muted hover:text-ink'
               }`}
             >
@@ -159,77 +160,93 @@ export default function ProfilePanel({
         })}
       </div>
 
-      {tab === 'evaluation' && (
-        <ScoreCard
-          candidate={candidate}
-          breakdown={breakdown}
-          parts={parts}
-          insights={insights}
-        />
-      )}
+      <div className="p-5 sm:p-6">
+        {tab === 'evaluation' && (
+          <ScoreCard
+            candidate={candidate}
+            breakdown={breakdown}
+            parts={parts}
+            insights={insights}
+            matchedSkills={matchedSkills}
+            requiredSkills={requiredSkills}
+            onOpenActivity={() => setTab('activity')}
+            onOpenSkills={() => setTab('skills')}
+          />
+        )}
 
-      {tab === 'skills' && (
-        <div className="space-y-5">
-          <div className="rounded-[14px] border border-line bg-surface p-6 shadow-xs">
-            <h3 className="text-[17px] font-semibold text-ink">Required skills</h3>
-            <p className="mt-1 mb-4 text-[14px] text-ink-muted">
-              Found by matching the resume against the job requirements.
-            </p>
-            {requiredSkills.length ? (
-              <ul className="space-y-2.5 text-[14px] text-ink">
-                {requiredSkills.map((skill) => {
-                  const matched = matchedSkills.some((s) => s.toLowerCase().trim() === skill.toLowerCase().trim());
-                  return (
-                    <li
-                      key={skill}
-                      className="flex items-center justify-between gap-3 border-b border-line/40 py-2 last:border-0"
-                    >
-                      <span className="flex items-center gap-2">
-                        <span className="h-2 w-2 rounded-[2px] bg-primary" />
-                        {skill}
-                      </span>
-                      {matched ? (
-                        <span className="font-semibold text-emerald-600 dark:text-emerald-400">Found in resume</span>
-                      ) : (
-                        <span className="font-semibold text-ink-muted">Missing</span>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            ) : (
-              <span className="text-[14px] text-ink-muted">No required skills were defined for this job.</span>
-            )}
-          </div>
-
-          <div className="rounded-[14px] border border-line bg-surface p-6 shadow-xs">
-            <h3 className="text-[17px] font-semibold text-ink">Matched on the resume</h3>
-            <p className="mt-1 mb-4 text-[14px] text-ink-muted">Skills explicitly recognized in the candidate profile.</p>
-            {matchedSkills.length ? (
-              <div className="flex flex-wrap gap-2">
-                {matchedSkills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="rounded-lg border border-line bg-surface-alt px-3 py-1 text-[13px] font-medium text-ink"
-                  >
-                    {skill}
-                  </span>
-                ))}
+        {tab === 'skills' && (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+            <div className="space-y-4">
+              <div>
+                <h3 className="text-[16px] font-semibold text-ink">Required skills</h3>
+                <p className="mt-0.5 text-[13px] text-ink-muted">
+                  Found by matching the resume against the job requirements.
+                </p>
               </div>
-            ) : (
-              <span className="text-[14px] text-ink-muted">No skills were recognized on the resume.</span>
-            )}
-          </div>
-        </div>
-      )}
+              {requiredSkills.length ? (
+                <ul className="divide-y divide-outline-variant/50 rounded-[12px] border border-outline-variant/60 bg-surface-container-low/40 px-4 text-[13px] text-ink">
+                  {requiredSkills.map((skill) => {
+                    const matched = matchedSkills.some((s) => s.toLowerCase().trim() === skill.toLowerCase().trim());
+                    return (
+                      <li
+                        key={skill}
+                        className="flex items-center justify-between gap-3 py-2.5"
+                      >
+                        <span className="flex items-center gap-2 font-medium">
+                          {matched ? (
+                            <Check className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
+                          ) : (
+                            <Minus className="h-3.5 w-3.5 shrink-0 text-ink-subtle" aria-hidden="true" />
+                          )}
+                          {skill}
+                        </span>
+                        {matched ? (
+                          <span className="font-semibold text-primary">Found in resume</span>
+                        ) : (
+                          <span className="font-medium text-ink-muted">Missing</span>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : (
+                <span className="text-[13px] text-ink-muted">No required skills were defined for this job.</span>
+              )}
+            </div>
 
-      {tab === 'activity' && (
-        <div className="rounded-[14px] border border-line bg-surface p-6 shadow-xs">
-          <h3 className="text-[17px] font-semibold text-ink">Notes and activity</h3>
-          <p className="mt-1 mb-4 text-[14px] text-ink-muted">Newest first.</p>
-          <ActivityTab candidate={candidate} stageWorkflow={effectiveWorkflow} />
-        </div>
-      )}
+            <div className="space-y-4">
+              <div>
+                <h3 className="text-[16px] font-semibold text-ink">Matched on the resume</h3>
+                <p className="mt-0.5 text-[13px] text-ink-muted">Skills explicitly recognized in the candidate profile.</p>
+              </div>
+              {matchedSkills.length ? (
+                <div className="flex flex-wrap gap-2">
+                  {matchedSkills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="rounded-full bg-secondary-container/70 px-3 py-1 text-[12px] font-medium text-on-secondary-container"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              ) : (
+                <span className="text-[13px] text-ink-muted">No skills were recognized on the resume.</span>
+              )}
+            </div>
+          </div>
+        )}
+
+        {tab === 'activity' && (
+          <div className="space-y-4">
+            <div>
+              <h3 className="text-[16px] font-semibold text-ink">Notes and activity</h3>
+              <p className="mt-0.5 text-[13px] text-ink-muted">Newest first.</p>
+            </div>
+            <ActivityTab candidate={candidate} stageWorkflow={effectiveWorkflow} />
+          </div>
+        )}
+      </div>
     </section>
   );
 }

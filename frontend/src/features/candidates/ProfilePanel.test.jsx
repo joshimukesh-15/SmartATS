@@ -177,6 +177,21 @@ describe('ProfilePanel component', () => {
     const confirmBtn = screen.getByRole('button', { name: 'Confirm' });
     fireEvent.click(confirmBtn);
     expect(handleConfirmStageUpdate).toHaveBeenCalled();
+
+    // Rerender as Hired -> Hired pill gets aria-current="step", checkmark SVG, and Hiring complete badge
+    rerender(
+      <ProfilePanel
+        candidate={{ ...mockCandidate, review_stage: 'Hired' }}
+        breakdown={mockBreakdown}
+        activeJob={mockJob}
+        selectedIndex={0}
+        workflow={mockWorkflow}
+      />
+    );
+    const hiredBtn = screen.getByRole('button', { name: 'Hired' });
+    expect(hiredBtn).toHaveAttribute('aria-current', 'step');
+    expect(hiredBtn.querySelector('svg')).not.toBeNull();
+    expect(screen.getByText('Hiring complete')).toBeInTheDocument();
   });
 
   it('derives strengths and gaps from breakdown and hides card when empty', () => {

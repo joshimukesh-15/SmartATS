@@ -2,8 +2,8 @@
 
 - **Stack**: React 19, Vite 8, Tailwind CSS v4, TanStack Query, Lucide React (`frontend/`); FastAPI (`backend/`)
 - **Platforms**: `web`
-- **Style**: `material-you on web, 2026-12-05`
-- **Brand Color**: Pine Green (`#1f6b3a`) — seeded M3 tonal palette in light and dark modes (`primary`, `primary-container`, `secondary-container`, `tertiary`, `surface-container-lowest..highest`, `outline*`, `error*`)
+- **Style**: `editorial + enterprise workbench on web, 2026-12-06`
+- **Brand Color**: Warm Alabaster Linen (`#fcf8f3`) & Roasted Espresso (`#140f0c`), anchored by Terracotta Copper (`#b8431e` / `#f08056`), Burgundy Claret (`#9c254d` / `#eb6b93`), and Warm Bronze (`#9a6338` / `#d49b6a`) — replaces previously retired green, amber, and cobalt palettes.
 - **Typography**: `Mona Sans` UI sans-serif & `Geist Mono` monospace/shortcuts, tabular numerals (`tabular-nums`) for scores and pipeline counts
 - **Top Tasks**:
   1. Screen and rank applicants across the four-pillar scorecard (`/studio/candidates`)

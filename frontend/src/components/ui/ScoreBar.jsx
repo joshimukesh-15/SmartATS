@@ -36,33 +36,33 @@ export function ScoreBar({
         aria-valuemin="0"
         aria-valuemax="100"
       >
-        {/* Skills Covered Segment */}
+        {/* Skills Covered Segment — Burnished Copper */}
         <div
           data-testid="score-bar-skills"
           style={{ width: `${skillsWidth}%` }}
           className="bg-primary h-full transition-[width] duration-500 motion-reduce:transition-none ease-out"
           title={`Skills: ${skillsWidth.toFixed(1)} pts`}
         />
-        {/* Text Match Segment */}
+        {/* Text Match Segment — Cool Pewter Slate */}
         <div
           data-testid="score-bar-text"
           style={{ width: `${textWidth}%` }}
           className="bg-tertiary h-full transition-[width] duration-500 motion-reduce:transition-none ease-out"
           title={`Text: ${textWidth.toFixed(1)} pts`}
         />
-        {/* Experience & Education Segments (rendered when multi-pillar or experience/education points > 0) */}
+        {/* Experience & Education Segments (Obsidian & Deep Claret) */}
         {isMulti && (
           <>
             <div
               data-testid="score-bar-experience"
               style={{ width: `${expWidth}%` }}
-              className="bg-ink/75 h-full transition-[width] duration-500 motion-reduce:transition-none ease-out"
+              className="bg-ink h-full transition-[width] duration-500 motion-reduce:transition-none ease-out"
               title={`Experience: ${expWidth.toFixed(1)} pts`}
             />
             <div
               data-testid="score-bar-education"
               style={{ width: `${eduWidth}%` }}
-              className="bg-ink/25 h-full transition-[width] duration-500 motion-reduce:transition-none ease-out"
+              className="bg-warning h-full transition-[width] duration-500 motion-reduce:transition-none ease-out"
               title={`Education: ${eduWidth.toFixed(1)} pts`}
             />
           </>
@@ -81,11 +81,11 @@ export function ScoreBar({
           {isMulti && (
             <>
               <span className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-[2px] bg-ink/75" />
+                <span className="w-2 h-2 rounded-[2px] bg-ink" />
                 Exp: {experiencePoints.toFixed(1)}
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-[2px] bg-ink/25 border border-outline-variant" />
+                <span className="w-2 h-2 rounded-[2px] bg-warning" />
                 Edu: {educationPoints.toFixed(1)}
               </span>
             </>
