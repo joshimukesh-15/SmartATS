@@ -3,9 +3,9 @@ import { Link } from 'react-router-dom';
 export function FooterSection({ onEnterApp }) {
   return (
     <footer
-      className="footer closing footer--dark ground-inverse"
+      className="footer closing ground-surface"
       id="closing"
-      style={{ '--hm': 2 }}
+      style={{ '--hm': 2, paddingBlock: 'var(--section-band, 72px) var(--s-6, 32px)' }}
       aria-labelledby="close-h"
     >
       <div className="wrap">
@@ -36,7 +36,7 @@ export function FooterSection({ onEnterApp }) {
         <div className="closing__links">
           <div className="grid">
             <div className="footer__col span-4">
-              <h4>Product</h4>
+              <h3>Product</h3>
               <ul>
                 <li>
                   <a href="#workspace">Score explorer</a>
@@ -54,7 +54,7 @@ export function FooterSection({ onEnterApp }) {
             </div>
 
             <div className="footer__col span-4 start-5">
-              <h4>Workspace</h4>
+              <h3>Workspace</h3>
               <ul>
                 <li>
                   <Link to="/login">Recruiter sign in</Link>
@@ -72,7 +72,7 @@ export function FooterSection({ onEnterApp }) {
             </div>
 
             <div className="footer__col span-4 start-9">
-              <h4>Evaluation</h4>
+              <h3>Evaluation</h3>
               <ul>
                 <li>
                   <a href="#evaluation">Benchmark metrics</a>

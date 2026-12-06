@@ -84,9 +84,9 @@ export default function BoardView({
           />
         </div>
       ) : (
-        /* 6 Stage Columns: horizontal row of six 280px columns in overflow-x wrapper */
+        /* 6 Stage Columns: fits desktop cleanly and scrolls on narrower screens */
         <div className="w-full overflow-x-auto pb-4">
-          <div className="flex gap-4">
+          <div className="flex gap-3">
             {STAGES.map((stage) => {
               const stageList = columns[stage] || [];
               const dotColor = STAGE_DOT_MAP[stage] || 'bg-ink-muted';
@@ -94,7 +94,7 @@ export default function BoardView({
               return (
                 <div
                   key={stage}
-                  className="flex w-[280px] shrink-0 flex-col rounded-[16px] bg-surface-container-low p-3"
+                  className="flex w-[240px] shrink-0 xl:w-auto xl:min-w-[164px] xl:flex-1 flex-col rounded-[14px] border border-outline-variant bg-surface-container-low p-2.5"
                 >
                 {/* Column Header */}
                 <div className="mb-3 flex items-center justify-between border-b border-outline-variant/60 pb-2.5">

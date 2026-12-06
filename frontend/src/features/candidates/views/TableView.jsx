@@ -178,10 +178,10 @@ export default function TableView({
       </div>
 
       {/* Desktop Table View (>= 768px) */}
-      <div className="hidden md:block overflow-x-auto rounded-[16px] border border-outline-variant/60 bg-surface-container-low">
+      <div className="hidden md:block overflow-x-auto rounded-[14px] border border-outline-variant bg-surface-container-lowest">
         <table className="w-full border-collapse text-left text-[14px]">
           <thead>
-            <tr className="border-b border-outline-variant/60 bg-surface-container text-[13px] text-ink-muted">
+            <tr className="border-b border-outline-variant bg-surface-container-low/80 text-[13px] text-ink-muted">
               <th className="hidden w-10 px-2 py-3 text-center sm:table-cell"><span className="sr-only">Compare Select</span></th>
               {renderSortHeader('rank', 'Rank', 'center', 'w-16 hidden sm:table-cell px-2')}
               {renderSortHeader('name', 'Candidate', 'left', 'px-3')}
@@ -229,7 +229,9 @@ export default function TableView({
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className="font-semibold text-ink text-[15px] leading-[1.4] truncate">{cleanName}</span>
-                          {cand.processing_status && <StatusBadge status={cand.processing_status} />}
+                          {cand.processing_status && String(cand.processing_status).toUpperCase() !== 'COMPLETED' && (
+                            <StatusBadge status={cand.processing_status} />
+                          )}
                         </div>
                         <div className="text-[13px] leading-[1.5] text-ink-muted truncate">{cand.candidate_email || '—'}</div>
                         {(cand.experience_years !== undefined || cand.education_level) && (
@@ -265,7 +267,7 @@ export default function TableView({
                         <ChevronDown className="w-4 h-4 opacity-60 ml-0.5" strokeWidth={1.75} />
                       </button>
                       {openStageMenuId === cand.application_id && (
-                        <div className="absolute left-0 mt-1 w-36 rounded-[12px] bg-surface-container-high border border-outline-variant/60 shadow-md z-30 py-1 animate-fadeIn motion-reduce:animate-none">
+                        <div className="absolute left-0 mt-1 w-36 rounded-[12px] bg-surface-container-lowest border border-outline-variant shadow-[var(--shadow-md)] z-30 py-1 animate-fadeIn motion-reduce:animate-none">
                           {STAGES.map((s) => {
                             const isCurrent = stageKey === s || (stageKey === 'Interview' && s === 'Interviewing');
                             return (

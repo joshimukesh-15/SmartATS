@@ -36,33 +36,33 @@ export function ScoreBar({
         aria-valuemin="0"
         aria-valuemax="100"
       >
-        {/* Skills Covered Segment — Terracotta Primary */}
+        {/* Skills Covered Segment — Satin Champagne Brass */}
         <div
           data-testid="score-bar-skills"
           style={{ width: `${skillsWidth}%` }}
-          className="bg-primary h-full transition-[width] duration-500 motion-reduce:transition-none ease-out"
+          className="bg-champagne h-full transition-[width] duration-500 motion-reduce:transition-none ease-out"
           title={`Skills: ${skillsWidth.toFixed(1)} pts`}
         />
-        {/* Text Match Segment — Zinc Neutral */}
+        {/* Text Match Segment — Platinum Graphite */}
         <div
           data-testid="score-bar-text"
           style={{ width: `${textWidth}%` }}
-          className="bg-[#A1A1AA] dark:bg-[#52525B] h-full transition-[width] duration-500 motion-reduce:transition-none ease-out"
+          className="bg-[#737373] dark:bg-[#52525B] h-full transition-[width] duration-500 motion-reduce:transition-none ease-out"
           title={`Text: ${textWidth.toFixed(1)} pts`}
         />
-        {/* Experience & Education Segments (Obsidian & Light Zinc) */}
+        {/* Experience & Education Segments (Obsidian Noir & Crisp Silver) */}
         {isMulti && (
           <>
             <div
               data-testid="score-bar-experience"
               style={{ width: `${expWidth}%` }}
-              className="bg-tertiary h-full transition-[width] duration-500 motion-reduce:transition-none ease-out"
+              className="bg-primary h-full transition-[width] duration-500 motion-reduce:transition-none ease-out"
               title={`Experience: ${expWidth.toFixed(1)} pts`}
             />
             <div
               data-testid="score-bar-education"
               style={{ width: `${eduWidth}%` }}
-              className="bg-[#E4E4E7] dark:bg-[#27272A] h-full transition-[width] duration-500 motion-reduce:transition-none ease-out"
+              className="bg-[#E5E5E5] dark:bg-[#262626] h-full transition-[width] duration-500 motion-reduce:transition-none ease-out"
               title={`Education: ${eduWidth.toFixed(1)} pts`}
             />
           </>
@@ -71,21 +71,21 @@ export function ScoreBar({
       {showLabel && (
         <div className="flex items-center justify-between text-[13px] text-ink-muted tabular-nums flex-wrap gap-x-2">
           <span className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-[2px] bg-primary" />
+            <span className="w-2 h-2 rounded-[2px] bg-champagne" />
             Skills: {skillsPoints.toFixed(1)}
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-[2px] bg-[#A1A1AA] dark:bg-[#52525B]" />
+            <span className="w-2 h-2 rounded-[2px] bg-[#737373] dark:bg-[#52525B]" />
             Text: {textMatchPoints.toFixed(1)}
           </span>
           {isMulti && (
             <>
               <span className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-[2px] bg-tertiary" />
+                <span className="w-2 h-2 rounded-[2px] bg-primary" />
                 Exp: {experiencePoints.toFixed(1)}
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-[2px] bg-[#E4E4E7] dark:bg-[#27272A]" />
+                <span className="w-2 h-2 rounded-[2px] bg-[#E5E5E5] dark:bg-[#262626]" />
                 Edu: {educationPoints.toFixed(1)}
               </span>
             </>

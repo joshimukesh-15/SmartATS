@@ -87,7 +87,7 @@ export const STAGE_CONFIG = {
     label: 'Rejected',
     variant: 'danger',
     color: 'danger',
-    badge: 'bg-error-container text-on-error-container line-through border border-transparent',
+    badge: 'bg-error-container text-on-error-container border border-transparent',
     dot: 'bg-error',
     accent: 'border-error',
   },

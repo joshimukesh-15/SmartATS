@@ -3,7 +3,7 @@
 - **Stack**: React 19, Vite 8, Tailwind CSS v4, TanStack Query, Lucide React (`frontend/`); FastAPI (`backend/`)
 - **Platforms**: `web`
 - **Style**: `editorial + enterprise workbench on web, 2026-12-06`
-- **Brand Color**: Architectural Pure White (`#FFFFFF`), Soft Pearl Zinc (`#F7F7F8` sidebar, `#E4E4E7` borders), Obsidian Ink (`#18181B`), and Warm Bronze-Pewter combined accent (`#6E5644` / `#594435` light, `#C9B5A3` on `#09090B` / `#18181B` dark) — zero blue, green, red, emerald, or violet.
+- **Brand Color**: `ui-ux-pro-max` Architecture / Minimalist Swiss — Pure White (`#FFFFFF`) main, Alabaster (`#FAFAFA` sidebar, `#E5E5E5` borders), Minimal Obsidian Noir (`#171717` CTAs & ink), and Burnished Satin Brass combined accent (`#A16207` / `#854D0E` on `#FAF6EA` light, `#D4A74A` / `#F5D882` on `#0A0A0A` / `#261E0F` dark) — zero blue, green, red, emerald, or violet.
 - **Typography**: `Geist` & `Geist Mono`, tabular numerals (`tabular-nums`) for scores and pipeline counts
 - **Top Tasks**:
   1. Screen and rank applicants across the four-pillar scorecard (`/studio/candidates`)

@@ -205,7 +205,7 @@ export function AppFrameSection() {
                           onClick={() => setSelectedId(item.id)}
                           aria-pressed={isSelected}
                         >
-                          <span className="mono" style={{ fontSize: '13px', color: idx === 0 ? 'var(--accent)' : 'var(--u-muted)', fontWeight: idx === 0 ? 600 : 400 }}>
+                          <span className="mono" style={{ fontSize: '13px', color: idx === 0 ? '#854D0E' : 'var(--u-muted)', fontWeight: idx === 0 ? 600 : 400 }}>
                             #{idx + 1}
                           </span>
                           <span style={{ minWidth: 0 }}>
@@ -252,10 +252,10 @@ export function AppFrameSection() {
                     gap: '1px',
                   }}
                 >
-                  <span className="smartats-bar-seg" style={{ width: `${active.skillsPts}%`, background: '#6E5644' }} />
-                  <span className="smartats-bar-seg" style={{ width: `${active.expPts}%`, background: '#27272A' }} />
-                  <span className="smartats-bar-seg" style={{ width: `${active.textPts}%`, background: '#A1A1AA' }} />
-                  <span className="smartats-bar-seg" style={{ width: `${active.eduPts}%`, background: '#E4E4E7' }} />
+                  <span className="smartats-bar-seg" style={{ width: `${active.skillsPts}%`, background: '#A16207' }} />
+                  <span className="smartats-bar-seg" style={{ width: `${active.expPts}%`, background: '#171717' }} />
+                  <span className="smartats-bar-seg" style={{ width: `${active.textPts}%`, background: '#737373' }} />
+                  <span className="smartats-bar-seg" style={{ width: `${active.eduPts}%`, background: '#E5E5E5' }} />
                 </div>
 
                 <dl
@@ -268,22 +268,22 @@ export function AppFrameSection() {
                   }}
                 >
                   <dt style={{ color: 'var(--u-muted)', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                    <i className="smartats-legend-dot" style={{ background: '#6E5644' }} aria-hidden="true" />
+                    <i className="smartats-legend-dot" style={{ background: '#A16207' }} aria-hidden="true" />
                     Skills coverage ({Math.round(weights.skills * 100)}%)
                   </dt>
                   <dd className="mono" style={{ margin: 0 }}>{active.skillsPts.toFixed(1)} pts</dd>
                   <dt style={{ color: 'var(--u-muted)', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                    <i className="smartats-legend-dot" style={{ background: '#27272A' }} aria-hidden="true" />
+                    <i className="smartats-legend-dot" style={{ background: '#171717' }} aria-hidden="true" />
                     Experience tenure ({Math.round(weights.exp * 100)}%)
                   </dt>
                   <dd className="mono" style={{ margin: 0 }}>{active.expPts.toFixed(1)} pts</dd>
                   <dt style={{ color: 'var(--u-muted)', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                    <i className="smartats-legend-dot" style={{ background: '#A1A1AA' }} aria-hidden="true" />
+                    <i className="smartats-legend-dot" style={{ background: '#737373' }} aria-hidden="true" />
                     TF-IDF lexical match ({Math.round(weights.text * 100)}%)
                   </dt>
                   <dd className="mono" style={{ margin: 0 }}>{active.textPts.toFixed(1)} pts</dd>
                   <dt style={{ color: 'var(--u-muted)', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                    <i className="smartats-legend-dot" style={{ background: '#E4E4E7' }} aria-hidden="true" />
+                    <i className="smartats-legend-dot" style={{ background: '#E5E5E5' }} aria-hidden="true" />
                     Education tier ({Math.round(weights.edu * 100)}%)
                   </dt>
                   <dd className="mono" style={{ margin: 0 }}>{active.eduPts.toFixed(1)} pts</dd>

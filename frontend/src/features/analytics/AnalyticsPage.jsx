@@ -170,12 +170,12 @@ export default function AnalyticsPage() {
                             style={{ width: `${pct}%` }}
                             className={`h-full rounded-[4px] transition-[width] duration-500 motion-reduce:transition-none ${
                               bucket === '80-100%'
-                                ? 'bg-primary'
+                                ? 'bg-champagne'
                                 : bucket === '60-79%'
-                                  ? 'bg-tertiary'
+                                  ? 'bg-primary'
                                   : bucket === '40-59%'
-                                    ? 'bg-[#A1A1AA] dark:bg-[#52525B]'
-                                    : 'bg-[#E4E4E7] dark:bg-[#27272A]'
+                                    ? 'bg-[#737373] dark:bg-[#52525B]'
+                                    : 'bg-[#E5E5E5] dark:bg-[#262626]'
                             }`}
                           />
                         </div>
@@ -250,11 +250,11 @@ export default function AnalyticsPage() {
                           {item.count} / {item.total} ({item.percent.toFixed(0)}%)
                         </span>
                       </div>
-                      {/* Horizontal bar in primary */}
+                      {/* Horizontal bar in Satin Brass */}
                       <div className="h-2.5 w-full rounded-[4px] bg-surface-container overflow-hidden">
                         <div
                           style={{ width: `${item.percent}%` }}
-                          className="h-full bg-primary transition-[width] duration-500 motion-reduce:transition-none rounded-[4px]"
+                          className="h-full bg-champagne transition-[width] duration-500 motion-reduce:transition-none rounded-[4px]"
                         />
                       </div>
                     </div>
@@ -291,11 +291,11 @@ export default function AnalyticsPage() {
                           Missing in {item.missingCount} {item.missingCount === 1 ? 'resume' : 'resumes'} ({item.percent.toFixed(0)}%)
                         </span>
                       </div>
-                      {/* Supporting bar in muted brown */}
+                      {/* Supporting bar in Obsidian Graphite */}
                       <div className="h-2.5 w-full rounded-full bg-surface-container overflow-hidden">
                         <div
                           style={{ width: `${item.percent}%` }}
-                          className="h-full bg-tertiary transition-[width] duration-500 motion-reduce:transition-none rounded-full"
+                          className="h-full bg-primary transition-[width] duration-500 motion-reduce:transition-none rounded-full"
                         />
                       </div>
                     </div>

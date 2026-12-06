@@ -69,7 +69,7 @@ export function ComparisonBandSection() {
                 <th scope="col" style={{ padding: '12px', fontWeight: 500, color: '#52525b' }}>
                   Opaque prompt scorer
                 </th>
-                <th scope="col" className="smartats-col-win" style={{ padding: '12px 14px 14px', fontWeight: 600, color: '#6e5644', borderRadius: '10px 10px 0 0' }}>
+                <th scope="col" className="smartats-col-win" style={{ padding: '12px 14px 14px', fontWeight: 600, color: '#854d0e', borderRadius: '10px 10px 0 0' }}>
                   SmartATS
                 </th>
               </tr>
@@ -97,7 +97,7 @@ export function ComparisonBandSection() {
                     }}
                   >
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ flexShrink: 0, color: '#6e5644' }}>
+                      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ flexShrink: 0, color: '#a16207' }}>
                         <path d="m3.5 8.5 2.8 2.8 6.2-6.4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                       <span>{row.smartats}</span>

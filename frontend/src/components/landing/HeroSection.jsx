@@ -116,10 +116,10 @@ export function HeroSection({ onEnterApp }) {
                   </div>
                 </div>
                 <svg viewBox="0 0 360 20" style={{ width: '100%', height: '20px' }} aria-hidden="true">
-                  <rect x="0" y="4" width="144" height="10" rx="3" fill="#6E5644" />
-                  <rect x="148" y="4" width="90" height="10" rx="3" fill="#27272A" />
-                  <rect x="242" y="4" width="72" height="10" rx="3" fill="#A1A1AA" />
-                  <rect x="318" y="4" width="42" height="10" rx="3" fill="#E4E4E7" />
+                  <rect x="0" y="4" width="144" height="10" rx="3" fill="#A16207" />
+                  <rect x="148" y="4" width="90" height="10" rx="3" fill="#171717" />
+                  <rect x="242" y="4" width="72" height="10" rx="3" fill="#737373" />
+                  <rect x="318" y="4" width="42" height="10" rx="3" fill="#E5E5E5" />
                 </svg>
                 <div
                   className="mono"

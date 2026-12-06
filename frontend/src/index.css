@@ -3,35 +3,35 @@
 @source not "./features/landing";
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* SmartATS Studio Design System — Pure White Main, Pearl Zinc Surfaces & Warm Bronze-Pewter + Obsidian Accents */
+/* SmartATS Studio Design System — ui-ux-pro-max Architecture / Minimalist Swiss: Pure White, Obsidian Noir & Satin Brass */
 :root {
-  /* Backgrounds — Pure White Main + White-Related Pearl Surfaces */
+  /* Backgrounds — Pure White Main + Alabaster Architectural Surfaces */
   --bg-primary: #FFFFFF;
-  --bg-surface: #F7F7F8;
+  --bg-surface: #FAFAFA;
   --bg-elevated: #FFFFFF;
 
   /* Borders */
-  --border-subtle: #E4E4E7;
-  --border-strong: #D4D4D8;
+  --border-subtle: #E5E5E5;
+  --border-strong: #D4D4D4;
 
   /* Typography */
-  --text-primary: #18181B;
+  --text-primary: #171717;
   --text-muted: #52525B;
   --text-disabled: #A1A1AA;
 
-  /* Brand — Warm Bronze-Pewter + Obsidian Graphite */
-  --accent: #6E5644;
-  --accent-hover: #594435;
-  --accent-light: #F3EDE8;
-  --accent-subtle: #FAF7F5;
+  /* Brand — Satin Champagne Brass Accent (ui-ux-pro-max Row 84) */
+  --accent: #A16207;
+  --accent-hover: #854D0E;
+  --accent-light: #FAF6EA;
+  --accent-subtle: #FDFBF5;
 
-  /* Architectural Neutral Status Tokens (No blue, green, red, emerald, or violet) */
-  --success: #18181B;
-  --success-bg: #F4F4F5;
-  --warning: #8C725B;
-  --warning-bg: #F6F1EC;
+  /* Architectural Status Tokens (Zero blue, green, red, emerald, or violet) */
+  --success: #171717;
+  --success-bg: #171717;
+  --warning: #A16207;
+  --warning-bg: #F5EFE0;
   --danger: #52525B;
-  --danger-bg: #ECECEF;
+  --danger-bg: #F4F4F5;
   --info: #52525B;
   --info-bg: #F4F4F5;
 
@@ -49,29 +49,29 @@
   --radius-xl: 20px;
 
   /* Studio Semantic Compatibility Mapping */
-  --primary: var(--accent);
-  --primary-hover: var(--accent-hover);
+  --primary: #171717;
+  --primary-hover: #2E2E2E;
   --on-primary: #FFFFFF;
   --primary-ink: #FFFFFF;
   --primary-container: var(--accent-light);
   --on-primary-container: var(--accent-hover);
 
   --secondary-container: #F4F4F5;
-  --on-secondary-container: #18181B;
+  --on-secondary-container: #171717;
 
   --on-success: #FFFFFF;
-  --success-container: #F4F4F5;
-  --on-success-container: #18181B;
+  --success-container: var(--success-bg);
+  --on-success-container: #FFFFFF;
 
-  --tertiary: #27272A;
+  --tertiary: #404040;
   --tertiary-container: #F4F4F5;
-  --on-tertiary-container: #27272A;
+  --on-tertiary-container: #262626;
 
   --warning-container: var(--warning-bg);
-  --on-warning-container: #594435;
+  --on-warning-container: #78450B;
 
   --info-container: var(--info-bg);
-  --on-info-container: #3F3F46;
+  --on-info-container: #27272A;
 
   --surface: var(--bg-primary);
   --canvas: var(--bg-primary);
@@ -110,55 +110,55 @@
 }
 
 .dark {
-  /* Dark Mode — Architectural Obsidian Black & Warm Sand-Pewter Accent */
-  --bg-primary: #09090B;
-  --bg-surface: #111113;
-  --bg-elevated: #18181B;
+  /* Dark Mode — Deep Obsidian Noir & Luminous Champagne Brass Accent */
+  --bg-primary: #0A0A0A;
+  --bg-surface: #141414;
+  --bg-elevated: #1A1A1D;
 
-  --border-subtle: #27272A;
+  --border-subtle: #262626;
   --border-strong: #3F3F46;
 
   --text-primary: #FAFAFA;
   --text-muted: #A1A1AA;
   --text-disabled: #71717A;
 
-  --accent: #C9B5A3;
-  --accent-hover: #D8C7B8;
-  --accent-light: #2B231D;
-  --accent-subtle: #1F1A16;
+  --accent: #D4A74A;
+  --accent-hover: #E5C158;
+  --accent-light: #261E0F;
+  --accent-subtle: #1D170C;
 
   --success: #FAFAFA;
-  --success-bg: #27272A;
-  --warning: #B59F8B;
-  --warning-bg: #2B231D;
+  --success-bg: #FAFAFA;
+  --warning: #D4A74A;
+  --warning-bg: #2E2412;
   --danger: #A1A1AA;
-  --danger-bg: #27272A;
+  --danger-bg: #1F1F23;
   --info: #A1A1AA;
-  --info-bg: #27272A;
+  --info-bg: #262626;
 
-  --primary: var(--accent);
-  --primary-hover: var(--accent-hover);
-  --on-primary: #18181B;
-  --primary-ink: #18181B;
+  --primary: #FAFAFA;
+  --primary-hover: #E5E5E5;
+  --on-primary: #0A0A0A;
+  --primary-ink: #0A0A0A;
   --primary-container: var(--accent-light);
-  --on-primary-container: #F3EDE8;
+  --on-primary-container: #F5D882;
 
-  --secondary-container: #27272A;
+  --secondary-container: #262626;
   --on-secondary-container: #FAFAFA;
 
-  --on-success: #09090B;
+  --on-success: #0A0A0A;
   --success-container: var(--success-bg);
-  --on-success-container: #FAFAFA;
+  --on-success-container: #0A0A0A;
 
   --tertiary: #D4D4D8;
-  --tertiary-container: #27272A;
+  --tertiary-container: #262626;
   --on-tertiary-container: #E4E4E7;
 
   --warning-container: var(--warning-bg);
-  --on-warning-container: #E8DFD6;
+  --on-warning-container: #F5D882;
 
   --info-container: var(--info-bg);
-  --on-info-container: #D4D4D8;
+  --on-info-container: #E4E4E7;
 
   --surface: var(--bg-primary);
   --canvas: var(--bg-primary);
@@ -269,6 +269,7 @@
     font-size: 16px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: 84px;
     scroll-behavior: auto;
   }
 
@@ -301,7 +302,11 @@
   }
 }
 
-/* Keep React root box transparent to layout checks on landing route */
+/* Keep React root box transparent and offset fixed nav for keyboard focus */
+html:has(header.nav) {
+  scroll-padding-top: 84px;
+}
+
 #root:has(> header.nav) {
   display: contents;
 }
@@ -442,7 +447,19 @@ main#top p {
 }
 
 .smartats-col-win {
-  background: #FAF7F5;
+  background: #FAF6EA;
+}
+
+.rows__name small {
+  display: block;
+  margin-top: 2px;
+  font-weight: 400;
+  font-size: var(--t-small, 14px);
+  color: var(--muted);
+}
+
+.mo-wh .mo-w {
+  color: color-mix(in oklab, var(--ink) 64%, var(--bg));
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -40,10 +40,10 @@ export default function ScoreHistogram({ histogramBuckets, totalEvaluated, maxBu
                       style={{ height: `${fillPercent}%` }}
                       className={`w-full rounded-[6px] transition-[height] duration-500 motion-reduce:transition-none ${
                         bucket.tone === 'high'
-                          ? 'bg-primary'
+                          ? 'bg-champagne'
                           : bucket.tone === 'mid'
-                            ? 'bg-tertiary'
-                            : 'bg-[#E4E4E7] dark:bg-[#27272A]'
+                            ? 'bg-primary'
+                            : 'bg-[#E5E5E5] dark:bg-[#262626]'
                       }`}
                       title={`${bucket.label}: ${bucket.count} candidate(s)`}
                     />
@@ -60,15 +60,15 @@ export default function ScoreHistogram({ histogramBuckets, totalEvaluated, maxBu
 
           <div className="flex items-center justify-between text-[13px] text-ink-muted pt-1 flex-wrap gap-2">
             <span className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-[3px] bg-primary" />
+              <span className="w-2.5 h-2.5 rounded-[3px] bg-champagne" />
               <span>80%–100% Fit</span>
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-[3px] bg-tertiary" />
+              <span className="w-2.5 h-2.5 rounded-[3px] bg-primary" />
               <span>60%–79% Moderate</span>
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-[3px] bg-[#E4E4E7] dark:bg-[#27272A]" />
+              <span className="w-2.5 h-2.5 rounded-[3px] bg-[#E5E5E5] dark:bg-[#262626]" />
               <span>&lt;60% Review</span>
             </span>
           </div>
